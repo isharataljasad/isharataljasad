@@ -20,6 +20,8 @@ page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><m
 (dist/'site').mkdir(exist_ok=True)
 (dist/'site/index.html').write_text(page,encoding='utf-8')
 (dist/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#42217d"/><path d="M18 17h28v12H30v18H18z" fill="#dcff72"/><circle cx="42" cy="42" r="7" fill="#ff9c89"/></svg>',encoding='utf-8')
-manifest={'name':'بوصلة الباحث','build':build_id,'preserved_tools':['compass','challenge','compare','toolkit','descriptive','quasi-experimental'],'new_library_entries':['quantitative','qualitative','mixed-methods','other-methods']}
+(dist/'assets/modules').mkdir(parents=True,exist_ok=True)
+shutil.copyfile(ROOT/'src/modules/naturalistic-inquiry.html',dist/'assets/modules/naturalistic-inquiry.html')
+manifest={'name':'بوصلة الباحث','build':build_id,'preserved_tools':['compass','challenge','compare','toolkit','descriptive','quasi-experimental'],'new_library_entries':['quantitative','qualitative','mixed-methods','other-methods'],'modules':{'naturalistic':['introduction']}}
 (dist/'release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(manifest,ensure_ascii=False))

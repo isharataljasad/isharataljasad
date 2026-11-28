@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "1aa6ac90c5aa",
+  "build": "92533c5444bc",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -14,5 +14,10 @@
     "qualitative",
     "mixed-methods",
     "other-methods"
-  ]
+  ],
+  "modules": {
+    "naturalistic": [
+      "introduction"
+    ]
+  }
 }
