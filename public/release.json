@@ -1,0 +1,18 @@
+{
+  "name": "بوصلة الباحث",
+  "build": "1aa6ac90c5aa",
+  "preserved_tools": [
+    "compass",
+    "challenge",
+    "compare",
+    "toolkit",
+    "descriptive",
+    "quasi-experimental"
+  ],
+  "new_library_entries": [
+    "quantitative",
+    "qualitative",
+    "mixed-methods",
+    "other-methods"
+  ]
+}
