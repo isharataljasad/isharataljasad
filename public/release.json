@@ -18,7 +18,8 @@
   "modules": {
     "naturalistic": [
       "introduction",
-      "procedures"
+      "procedures",
+      "study"
     ]
   }
 }
