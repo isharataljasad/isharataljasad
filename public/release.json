@@ -29,7 +29,8 @@
       "check"
     ],
     "survey": [
-      "introduction"
+      "introduction",
+      "procedures"
     ]
   }
 }
