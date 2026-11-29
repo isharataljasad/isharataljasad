@@ -31,7 +31,8 @@
     "survey": [
       "introduction",
       "procedures",
-      "study"
+      "study",
+      "check"
     ]
   }
 }
