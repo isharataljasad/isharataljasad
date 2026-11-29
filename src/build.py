@@ -28,6 +28,7 @@ shutil.copyfile(ROOT/'src/modules/naturalistic-check.html',dist/'assets/modules/
 shutil.copyfile(ROOT/'src/modules/ethnography-introduction.html',dist/'assets/modules/ethnography-introduction.html')
 shutil.copyfile(ROOT/'src/modules/ethnography-procedures.html',dist/'assets/modules/ethnography-procedures.html')
 shutil.copyfile(ROOT/'src/modules/ethnography-study.html',dist/'assets/modules/ethnography-study.html')
-manifest={'name':'بوصلة الباحث','build':build_id,'preserved_tools':['compass','challenge','compare','toolkit','descriptive','quasi-experimental'],'new_library_entries':['quantitative','qualitative','mixed-methods','other-methods'],'modules':{'naturalistic':['introduction','procedures','study','check'],'ethnographic':['introduction','procedures','study']}}
+shutil.copyfile(ROOT/'src/modules/ethnography-check.html',dist/'assets/modules/ethnography-check.html')
+manifest={'name':'بوصلة الباحث','build':build_id,'preserved_tools':['compass','challenge','compare','toolkit','descriptive','quasi-experimental'],'new_library_entries':['quantitative','qualitative','mixed-methods','other-methods'],'modules':{'naturalistic':['introduction','procedures','study','check'],'ethnographic':['introduction','procedures','study','check']}}
 (dist/'release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(manifest,ensure_ascii=False))
