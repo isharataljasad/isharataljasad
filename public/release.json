@@ -35,7 +35,8 @@
       "check"
     ],
     "experimental": [
-      "introduction"
+      "introduction",
+      "procedures"
     ]
   }
 }
