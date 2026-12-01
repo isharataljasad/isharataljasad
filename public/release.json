@@ -42,7 +42,9 @@
     ],
     "longitudinal": [
       "introduction",
-      "procedures"
+      "procedures",
+      "study",
+      "check"
     ]
   }
 }
