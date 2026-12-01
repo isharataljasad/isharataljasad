@@ -661,6 +661,15 @@ details.xopt .chk{margin-top:6px}
 .smp-out li b{color:var(--deep)}
 @media (max-width:640px){.sels,.plan .mon{grid-template-columns:1fr 1fr}}
 
+
+/* link to part 2 */
+a.next{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-5);padding:var(--s-5) var(--s-6);border-radius:var(--r-l);background:#fff;border:1px solid var(--lav1);color:var(--ink);text-decoration:none}
+a.next strong{font-size:1.05rem;color:var(--plum)}
+a.next small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:2px}
+a.next svg{width:26px;height:26px;color:var(--plum);flex:none}
+a.next:hover{border-color:var(--plum)}
+a.next:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+@media (max-width:640px){a.next{padding:var(--s-4)}}
 </style>
 </head>
 <body>
@@ -686,7 +695,7 @@ details.xopt .chk{margin-top:6px}
     </div>
     <nav class="comp" aria-label="أجزاء الوحدة">
      <a href="#main" aria-current="page">١ تعرّف على المنهج</a>
-     <span class="soon" aria-disabled="true">٢ الآليات والإجراءات<small>قريبًا</small></span>
+     <a href="/assets/modules/longitudinal-procedures">٢ الآليات والإجراءات</a>
      <span class="soon" aria-disabled="true">٣ دراسة تحت المجهر<small>قريبًا</small></span>
      <span class="soon" aria-disabled="true">٤ تحقّق من فهمك<small>قريبًا</small></span>
     </nav>
@@ -1190,10 +1199,10 @@ details.xopt .chk{margin-top:6px}
     <li>الترتيب الزمني يدعم فهم العلاقات، لكن الاستدلال السببي يحتاج إلى تصميم وأدلة مناسبة.</li>
    </ul>
   </div>
-  <div class="next soon" aria-disabled="true">
-   <strong>الجزء الثاني: الآليات والإجراءات<small>قيد الإعداد. ستبني فيه إجراءات المثال التطبيقي: العينة، وموجات القياس، والحد من التسرب الطولي، والتحليل.</small></strong>
+  <a class="next" href="/assets/modules/longitudinal-procedures">
+   <strong>انتقل إلى الآليات والإجراءات<small>يعتمد على المثال التطبيقي نفسه: العينة، وموجات القياس، والحد من التسرب الطولي، والتحليل.</small></strong>
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-  </div>
+  </a>
  </div>
 </section>
 </main>

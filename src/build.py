@@ -38,6 +38,7 @@ shutil.copyfile(ROOT/'src/modules/experimental-procedures.html',dist/'assets/mod
 shutil.copyfile(ROOT/'src/modules/experimental-study.html',dist/'assets/modules/experimental-study.html')
 shutil.copyfile(ROOT/'src/modules/experimental-check.html',dist/'assets/modules/experimental-check.html')
 shutil.copyfile(ROOT/'src/modules/longitudinal-introduction.html',dist/'assets/modules/longitudinal-introduction.html')
-manifest={'name':'بوصلة الباحث','build':build_id,'preserved_tools':['compass','challenge','compare','toolkit','descriptive','quasi-experimental'],'new_library_entries':['quantitative','qualitative','mixed-methods','other-methods'],'modules':{'naturalistic':['introduction','procedures','study','check'],'ethnographic':['introduction','procedures','study','check'],'survey':['introduction','procedures','study','check'],'experimental':['introduction','procedures','study','check'],'longitudinal':['introduction']}}
+shutil.copyfile(ROOT/'src/modules/longitudinal-procedures.html',dist/'assets/modules/longitudinal-procedures.html')
+manifest={'name':'بوصلة الباحث','build':build_id,'preserved_tools':['compass','challenge','compare','toolkit','descriptive','quasi-experimental'],'new_library_entries':['quantitative','qualitative','mixed-methods','other-methods'],'modules':{'naturalistic':['introduction','procedures','study','check'],'ethnographic':['introduction','procedures','study','check'],'survey':['introduction','procedures','study','check'],'experimental':['introduction','procedures','study','check'],'longitudinal':['introduction','procedures']}}
 (dist/'release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(manifest,ensure_ascii=False))
