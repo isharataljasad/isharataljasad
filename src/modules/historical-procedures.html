@@ -1251,6 +1251,13 @@ details.src ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;lin
 .tree small{color:var(--muted)}
 .tfnote{font-size:.8rem;color:var(--muted);margin-top:6px}
 
+
+/* integration: active next-part card */
+.next{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-5);padding:var(--s-5) var(--s-6);border-radius:var(--r-l);background:#fff;border:1px solid var(--lav1);color:var(--ink);text-decoration:none}
+.next small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
+.next:hover{border-color:var(--plum)}
+.next strong{font-size:1.05rem;color:var(--plum)}
+.next svg{width:26px;height:26px;color:var(--plum);flex:none}
 </style>
 </head>
 <body>
@@ -1279,7 +1286,7 @@ details.src ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;lin
    <nav class="comp" aria-label="أجزاء الوحدة">
     <a href="/assets/modules/historical-introduction"><b>١</b>تعرّف على المنهج</a>
     <a href="#main" aria-current="page"><b>٢</b>الآليات والإجراءات</a>
-    <span class="soon" aria-disabled="true"><b>٣</b>دراسة تحت المجهر<small>قريبًا</small></span>
+    <a href="/assets/modules/historical-study"><b>٣</b>دراسة تحت المجهر</a>
     <span class="soon" aria-disabled="true"><b>٤</b>تحقّق من فهمك<small>قريبًا</small></span>
    </nav>
   </div>
@@ -1321,10 +1328,10 @@ details.src ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;lin
   <div class="prog"><div class="pgt"><span>الإجراءات التي اطّلعت عليها: <b id="pgn">٠</b> من ٩</span><button type="button" id="pgr" class="pgr">إعادة تعيين المتابعة</button></div><div class="pgb" id="pgb" role="progressbar" aria-label="الإجراءات التي اطّلعت عليها" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i id="pgbar"></i></div><p>يعكس المؤشر الإجراءات التي اطّلعت عليها، لا مستوى فهمك. والمختبرات اختيارية.</p></div>
  </div>
  <article class="ppanel" id="ppanel" aria-live="polite"></article>
- <div class="next soon" aria-disabled="true">
-  <strong>الجزء الثالث: دراسة تحت المجهر<small>قيد الإعداد. ستتتبع فيه هذه الإجراءات في دراسة تاريخية منشورة.</small></strong>
+ <a class="next" href="/assets/modules/historical-study">
+  <strong>الجزء الثالث: دراسة تحت المجهر<small>تتبّع الإجراءات التسعة في دراسة تاريخية منشورة عن تعليم الحاسوب في غرب سويسرا، مع صفحاتها الأصلية.</small></strong>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
- </div>
+ </a>
 </div></section>
 </main>
 
