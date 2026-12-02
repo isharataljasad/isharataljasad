@@ -1089,7 +1089,7 @@ const IC={
 
 /* ---------- pages ---------- */
 const pgsEl=$("#pgs"),pagesEl=$("#pages"),cardEl=$("#card"),cbody=$("#cbody"),linkEl=$("#link"),rd=$("#rd");
-pgsEl.innerHTML=PAGES.map((src,n)=>'<div class="pg" data-p="'+(n+1)+'"><img src="'+src+'" alt="الصفحة المطبوعة '+(n+558)+' (صفحة الملف '+(n+2)+' من 22) في الدراسة الأصلية" width="1200" height="1711"'+(n>2?' loading="lazy"':'')+'><div class="ovl"></div><span class="pg-no"><b>ص '+(n+558)+'</b> · صفحة الملف '+(n+2)+' من 22</span></div>').join("")+'<p class="pages-end">انتهت صفحات الدراسة (الصفحات المطبوعة 558–578). الدراسة منشورة بترخيص المشاع الإبداعي CC BY 4.0، وتُعرض صفحاتها كاملة دون تعديل مع نسبتها إلى مؤلفيها.</p>';
+pgsEl.innerHTML=PAGES.map((src,n)=>'<div class="pg" data-p="'+(n+1)+'"><img src="'+src+'" alt="الصفحة المطبوعة '+(n+558)+' (صفحة الملف '+(n+2)+' من 22) في الدراسة الأصلية" width="1200" height="1711"'+(n>2?' loading="lazy"':'')+'><div class="ovl"></div><span class="pg-no"><b>ص '+(n+558)+'</b> · صفحة الملف '+(n+2)+' من 22</span></div>').join("")+'<p class="pages-end">انتهت صفحات الدراسة (الصفحات المطبوعة 558–578). الدراسة منشورة بترخيص المشاع الإبداعي CC BY 4.0، وتُعرض صفحاتها كاملة دون تعديل مع نسبتها إلى مؤلفها.</p>';
 const OVL={};pgsEl.querySelectorAll(".pg").forEach(d=>OVL[d.dataset.p]=d.querySelector(".ovl"));
 
 /* ---------- state ---------- */
