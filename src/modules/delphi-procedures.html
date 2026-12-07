@@ -1737,6 +1737,7 @@ fieldset.dch legend{font-size:.78rem;font-weight:700;color:var(--muted);margin-b
 .dumb .tk{position:absolute;top:30px;font-size:.66rem;color:#9a94a8;transform:translateX(-50%)}
 .rpanel .mx td:last-child{white-space:normal;min-width:16em;text-align:start}
 
+a.next{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-5);padding:var(--s-5) var(--s-6);border-radius:var(--r-l);background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}a.next strong{font-size:1.05rem;color:var(--plum)}a.next small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}a.next svg{width:26px;height:26px;color:var(--plum);flex:none}a.next:hover{border-color:var(--plum)}a.next:focus-visible{outline:3px solid var(--plum);outline-offset:2px}@media (max-width:640px){a.next{padding:var(--s-4)}}
 </style>
 </head>
 <body>
@@ -1799,7 +1800,7 @@ fieldset.dch legend{font-size:.78rem;font-weight:700;color:var(--muted);margin-b
    <nav class="comp" aria-label="أجزاء الوحدة">
     <a href="/assets/modules/delphi-introduction"><b>١</b>تعرّف على المنهجية</a>
     <a href="#main" aria-current="page"><b>٢</b>الآليات والإجراءات</a>
-    <span class="soon"><b>٣</b>دراسة تحت المجهر<small>قريبًا</small></span>
+    <a href="/assets/modules/delphi-study"><b>٣</b>دراسة تحت المجهر</a>
     <span class="soon"><b>٤</b>تحقّق من فهمك<small>قريبًا</small></span>
    </nav>
   </div>
@@ -1858,10 +1859,10 @@ fieldset.dch legend{font-size:.78rem;font-weight:700;color:var(--muted);margin-b
   <div class="prog"><div class="pgt"><span>الإجراءات التي اطّلعت عليها: <b id="pgn">٠</b> من ٩</span><button type="button" id="pgr" class="pgr">إعادة تعيين المتابعة</button></div><div class="pgb" id="pgb" role="progressbar" aria-label="الإجراءات التي اطّلعت عليها" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i id="pgbar"></i></div><p>يعكس المؤشر الإجراءات التي اطّلعت عليها، لا مستوى فهمك. والمختبرات اختيارية.</p></div>
  </div>
  <article class="ppanel" id="ppanel" role="tabpanel"></article>
- <div class="next soon" aria-label="الجزء الثالث قريبًا">
+ <a class="next" href="/assets/modules/delphi-study">
   <strong>الجزء الثالث: دراسة تحت المجهر<small>تتبّع هذه الإجراءات في دراسة دلفي منشورة، مع صفحاتها الأصلية.</small></strong>
-  <span class="soonb">قريبًا</span>
- </div>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+ </a>
 </div></section>
 </main>
 

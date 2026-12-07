@@ -29,3 +29,13 @@
 - `src/build.py`: نسخ الصفحة، و`partial_modules.delphi` = introduction وprocedures.
 - الجزء الأول: صار زر الجزء الثاني وبطاقة «الجزء التالي» رابطين إلى الصفحة الجديدة بدل «قريبًا»، دون تغيير في محتواه.
 - تبقى حالة المنهج «قيد التطوير» حتى اكتمال الأجزاء الأربعة واعتمادها.
+
+## دمج الجزء الثالث v2 (7 ديسمبر 2026)
+
+- المصدر: `bawsala-delphi-study-v2.html` (دراسة Hwu وآخرين 2026)، نُسخ دون تعديل إلى `src/modules/delphi-study.html`.
+- الصفحة: `/assets/modules/delphi-study`.
+- `src/build.py`: نسخ الملف، و`partial_modules.delphi` = introduction, procedures, study.
+- `src/redesign.js`: `PART.delphi` = delphi-introduction, delphi-procedures, delphi-study.
+- الجزءان الأول والثاني: رابط «دراسة تحت المجهر» في شريط الأجزاء بدل «قريبًا»، وبطاقة «الجزء الثالث» في نهاية الجزء الثاني صارت رابطًا. لا تغيير آخر في محتواهما.
+- النسخة الاحتياطية: فرع `backup-before-delphi-part-3`.
+- دلفي باقية «قيد التطوير»، والجزء الرابع «قريبًا».

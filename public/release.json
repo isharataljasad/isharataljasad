@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "f155c504ad5b",
+  "build": "6d4f7a990457",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -56,7 +56,8 @@
   "partial_modules": {
     "delphi": [
       "introduction",
-      "procedures"
+      "procedures",
+      "study"
     ]
   }
 }
