@@ -650,6 +650,7 @@ details.more.sm .mb{font-size:var(--fs-ref)}
 .vch .vb i>b{position:absolute;bottom:100%;inset-inline:0;text-align:center;margin-bottom:6px;font-size:1.4rem;color:var(--plum);line-height:1}
 @media (max-width:640px){.vch{height:234px}}
 
+a.next{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-5);padding:var(--s-5) var(--s-6);border-radius:var(--r-l);background:#fff;border:1px solid var(--lav1);color:var(--ink);text-decoration:none}a.next strong{font-size:1.05rem;color:var(--plum)}a.next small{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}a.next svg{width:26px;height:26px;color:var(--plum);flex:none}a.next:hover{border-color:var(--plum)}a.next:focus-visible{outline:3px solid var(--plum);outline-offset:2px}@media (max-width:640px){a.next{padding:var(--s-4)}}
 </style>
 </head>
 <body>
@@ -712,7 +713,7 @@ details.more.sm .mb{font-size:var(--fs-ref)}
   <div class="wrap">
    <nav class="comp" aria-label="أجزاء الوحدة">
     <a href="#main" aria-current="page"><b>١</b>تعرّف على المنهجية</a>
-    <span class="soon"><b>٢</b>الآليات والإجراءات<small>قريبًا</small></span>
+    <a href="/assets/modules/delphi-procedures"><b>٢</b>الآليات والإجراءات</a>
     <span class="soon"><b>٣</b>دراسة تحت المجهر<small>قريبًا</small></span>
     <span class="soon"><b>٤</b>تحقّق من فهمك<small>قريبًا</small></span>
    </nav>
@@ -1078,10 +1079,10 @@ details.more.sm .mb{font-size:var(--fs-ref)}
     <li>توافق الخبراء لا يثبت صحة أحكامهم.</li>
    </ol>
   </div>
-  <div class="next soon">
-   <strong>الجزء الثاني: الآليات والإجراءات<small>تصميم دراسة دلفي وتنفيذها: مراحل التنفيذ، واختيار الخبراء واستقطابهم، وإعداد الجولات، وتحليل البيانات، وقرار التوقف، وكتابة النتائج.</small></strong>
-   <span class="soonb">قريبًا</span>
-  </div>
+  <a class="next" href="/assets/modules/delphi-procedures">
+   <strong>الجزء الثاني: الآليات والإجراءات<small>تابع المثال التطبيقي عبر تسعة إجراءات: من التخطيط للدراسة واختيار الخبراء، إلى تحليل الجولات واتخاذ القرارات وعرض النتائج.</small></strong>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </a>
  </div>
 </section>
 </main>
