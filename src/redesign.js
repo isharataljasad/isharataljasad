@@ -106,7 +106,10 @@ D['/src/pages/OriginalModulePage.js']=D['/src/pages/ModulePage.js'];
 D['/src/pages/ModulePage.js']=function(require,module,exports){
  Object.defineProperty(exports,'__esModule',{value:true});
  const React=require('react'),h=React.createElement,{Link,useParams}=require('react-router-dom'),{catalog}=require('../data/researchCatalog'),Original=require('./OriginalModulePage').default;
- const moduleArtwork={experimental:{theme:'experimental',src:'/assets/img/experimental-hero.webp',width:1600,height:818}};
+ const moduleArtwork={
+  experimental:{theme:'experimental',src:'/assets/img/experimental-hero.webp',width:1600,height:818},
+  ethnographic:{theme:'ethnographic',src:'/assets/img/ethnography-hero.webp',width:1600,height:818}
+ };
  const learningParts=[
   {title:'تعرّف على المنهج',description:'المفهوم والخصائص والأنواع.',path:'M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15'},
   {title:'الآليات والإجراءات',description:'تصميم البحث وتنفيذه.',path:'M9 2h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 7v5m-6 4v-4h12v4'},

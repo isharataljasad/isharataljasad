@@ -115,6 +115,7 @@ html{scroll-padding-top:110px}body{background:#fff;color:var(--rc-ink);font-size
 .rc-module-trail .rc-breadcrumbs{margin:0}
 .rc-module-hero{isolation:isolate;overflow:hidden;background:var(--module-hero-gradient);color:var(--module-hero-ink,var(--rc-ink))}
 .rc-module-hero--experimental{--module-hero-ink:#261b40;--module-hero-accent:#3d2677;--module-hero-gradient:radial-gradient(ellipse at 94% 6%,#ddd5eb 0%,transparent 58%),linear-gradient(165deg,#c5b8df 4%,#cbc4e3 43%,#b5dbd7 100%)}
+.rc-module-hero--ethnographic{--module-hero-ink:#261b40;--module-hero-accent:#573579;--module-hero-gradient:radial-gradient(ellipse at 90% 0%,#e6d9ef 0%,transparent 62%),linear-gradient(160deg,#c9b3dc 0%,#dcc4dd 46%,#edcfbb 100%)}
 .rc-module-hero-inner{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(14px,2.4vw,38px);align-items:center;min-height:clamp(340px,27vw,400px);padding-block:18px}
 .rc-module-hero img{display:block;width:100%;height:auto;max-height:364px;object-fit:contain;mask-image:linear-gradient(to left,transparent,#000 10%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 96%,transparent);mask-composite:intersect}
 .rc-module-hero h1{font-size:clamp(32px,4vw,59px);line-height:1.27;font-weight:600;margin:0;color:inherit}

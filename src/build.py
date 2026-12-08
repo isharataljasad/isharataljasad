@@ -23,6 +23,7 @@ page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><m
 (dist/'assets/modules').mkdir(parents=True,exist_ok=True)
 (dist/'assets/img').mkdir(parents=True,exist_ok=True)
 shutil.copyfile(ROOT/'src/img/experimental-hero.webp',dist/'assets/img/experimental-hero.webp')
+shutil.copyfile(ROOT/'src/img/ethnography-hero.webp',dist/'assets/img/ethnography-hero.webp')
 for _w in (800,1200,1672):shutil.copyfile(ROOT/f'src/img/hero-{_w}.webp',dist/f'assets/img/hero-{_w}.webp')
 shutil.copyfile(ROOT/'src/modules/naturalistic-inquiry.html',dist/'assets/modules/naturalistic-inquiry.html')
 shutil.copyfile(ROOT/'src/modules/naturalistic-procedures.html',dist/'assets/modules/naturalistic-procedures.html')
