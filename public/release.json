@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "ce4e2ed6504b",
+  "build": "913783077a4a",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -65,5 +65,9 @@
       "check"
     ]
   },
-  "partial_modules": {}
+  "partial_modules": {
+    "quasi-experimental": [
+      "introduction"
+    ]
+  }
 }
