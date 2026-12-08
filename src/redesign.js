@@ -114,7 +114,8 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   'case-study':{theme:'case-study',src:'/assets/img/case-study-hero.webp',width:1755,height:896},
   'systematic-review':{theme:'systematic-review',src:'/assets/img/systematic-review-hero.webp',width:1755,height:896},
   delphi:{theme:'delphi',src:'/assets/img/delphi-hero.webp',width:1755,height:896},
-  convergent:{theme:'convergent',src:'/assets/img/convergent-hero.webp',width:1755,height:896}
+  convergent:{theme:'convergent',src:'/assets/img/convergent-hero.webp',width:1755,height:896},
+  naturalistic:{theme:'naturalistic',src:'/assets/img/naturalistic-hero.webp',width:1755,height:896}
  };
  const learningParts=[
   {title:'تعرّف على المنهج',description:'المفهوم والخصائص والأنواع.',path:'M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15'},
@@ -148,9 +149,10 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   const back=h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات');
   const files=AV[id]||PART[id];
   const artwork=moduleArtwork[id];
+  const scientificNote=id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.');
   if(artwork)return h('section',{className:'rc-illustrated-module'},
    h('div',{className:'rc-wrap rc-module-trail'},breadcrumbs),h(ModuleHero,{item,artwork}),
-   h('div',{className:'rc-wrap rc-module-content'},h(ModulePartCards,{files}),back));
+   h('div',{className:'rc-wrap rc-module-content'},h(ModulePartCards,{files}),scientificNote,back));
   return h('div',{className:'rc-category-page rc-wrap'},breadcrumbs,category?h(React.Fragment,null,
    h('div',{className:'rc-category-intro rc-tone-'+category.tone},h('small',{lang:'en',dir:'ltr'},category.en),h('h1',null,category.name),h('p',null,category.description),h('span',{className:'rc-chapter-shape shape-'+catalog.indexOf(category),'aria-hidden':true},h('i'),h('i'),h('i'))),
    category.id==='quantitative'&&h('div',{className:'rc-available-inline'},h('span',null,'محتوى متاح من الإصدار الحالي'),h(Link,{to:'/library/descriptive'},'المنهج الوصفي'),h(Link,{to:'/library/quasi-experimental'},'المنهج شبه التجريبي')),
@@ -159,7 +161,6 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   ):h('section',{className:'rc-planned-module'},
    h('p',{className:'rc-kicker'},AV[id]?'منهجية متاحة':'مدخل ضمن تطوير المكتبة'),
    h('small',{lang:'en',dir:'ltr'},item.en),h('h1',null,item.name),h('p',{className:'rc-planned-definition'},item.summary),
-   id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.'),
    !files&&h('p',{className:'rc-development-note'},'المحتوى التعليمي لهذا الموديول قيد التطوير والمراجعة العلمية. يمكنك حاليًا استكشاف المنهجيات المتاحة في المكتبة.'),
    h(ModulePartCards,{files}),
    !files&&h('div',{className:'rc-action-row'},
