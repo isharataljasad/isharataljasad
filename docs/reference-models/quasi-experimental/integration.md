@@ -14,3 +14,9 @@
 - `src/redesign.js`: `PART['quasi-experimental']` = introduction, procedures. الوحدة باقية «قيد التطوير».
 - `src/build.py`: نسخ الصفحة، و`partial_modules['quasi-experimental']` = introduction, procedures.
 - الجزء الأول: صار شريط الأجزاء وبطاقة نهاية الصفحة يربطان بالجزء الثاني، دون تغيير في محتواه.
+
+## Part 3: study under the microscope (8 December 2026)
+- Approved final version (after the owner's scientific, language and design review) integrated as `/assets/modules/quasi-experimental-study`; source `src/modules/quasi-experimental-study.html`.
+- Study: Naccache & Talkhan (2026), Education and Information Technologies 31:9219–9242, CC BY 4.0 (licence statement on p. 9240; publisher page not reachable at review time).
+- Parts 1 and 2 now link to Part 3 (parts bar; Part 2 end card). `PART` and `partial_modules` list three parts; Part 4 remains "قريبًا".
+- Backup branch: `backup-before-quasi-experimental-part-3`.
