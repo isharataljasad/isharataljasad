@@ -14,3 +14,11 @@
 - الجزء الأول صار يربط بالجزء الثاني (شريط الأجزاء وبطاقة الجزء التالي).
 - `src/redesign.js`: `PART['systematic-review']` = introduction وprocedures. `src/build.py`: نسخ الصفحة، و`partial_modules` = introduction وprocedures.
 - يبقى المنهج «قيد التطوير» حتى اكتمال الأجزاء الأربعة.
+
+## 2026-12-08 — الجزء الثالث «دراسة تحت المجهر» (النسخة النهائية)
+- اعتمده المالك مبدئيًا مع تحسينات لغوية وعلمية نهائية، ثم طلب دمجه.
+- الملف: `src/modules/systematic-review-study.html` ← `/assets/modules/systematic-review-study` (نسخة الجهاز: `bawsala-systematic-review-study-final.html`).
+- الدراسة: Anuar et al. (2026), MJLI 23(1), 139–161, CC BY 4.0. محرك «دراسة تحت المجهر» (دلفي ج3 v2) بهوية المراجعة المنهجية.
+- `PART['systematic-review']` = introduction, procedures, study؛ `partial_modules` محدثة. ج1 وج2 يربطان بج3 (شريط الأجزاء + بطاقة «ابدأ الجزء الثالث» في ج2). ج4 «قريبًا». الوحدة «قيد التطوير».
+- احتياطي: `backup-before-systematic-review-part-3`.
+- تحقق: لا محتوى من البحث الخاص للمالك في أجزاء الوحدة الثلاثة (بحث نصي).
