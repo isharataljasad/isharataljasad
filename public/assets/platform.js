@@ -114,33 +114,56 @@ D['/src/pages/OriginalModulePage.js']=D['/src/pages/ModulePage.js'];
 D['/src/pages/ModulePage.js']=function(require,module,exports){
  Object.defineProperty(exports,'__esModule',{value:true});
  const React=require('react'),h=React.createElement,{Link,useParams}=require('react-router-dom'),{catalog}=require('../data/researchCatalog'),Original=require('./OriginalModulePage').default;
- const moduleArtwork={experimental:{src:'/assets/img/experimental-hero.webp',width:1600,height:818}};
+ const moduleArtwork={experimental:{theme:'experimental',src:'/assets/img/experimental-hero.webp',width:1600,height:818}};
  const learningParts=[
   {title:'تعرّف على المنهج',description:'المفهوم والخصائص والأنواع.',path:'M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15'},
   {title:'الآليات والإجراءات',description:'تصميم البحث وتنفيذه.',path:'M9 2h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 7v5m-6 4v-4h12v4'},
   {title:'دراسة تحت المجهر',description:'استكشف دراسة علمية منشورة.',path:'M8 2h5v3H8zm1 3v6h3V5m1 4a6 6 0 0 1 3 10M6 15h7m-4 0v3m-4 4h15M7 22v-2h11v2'},
   {title:'تحقّق من فهمك',description:'طبّق ما تعلمته.',path:'M4 6l2 2 4-4m3 3h7M4 13l2 2 4-4m3 3h7M4 20l2 2 4-4m3 3h7'}
  ];
- function ModuleHero({item,artwork}){
-  return h('header',{className:'rc-module-hero'},
-   h('div',{className:'rc-module-hero-copy'},h('h1',null,item.name),
-    h('p',{className:'rc-module-hero-english',lang:'en',dir:'ltr'},item.en),
-    h('p',{className:'rc-module-hero-description'},item.summary)),
-   h('img',{...artwork,alt:'',decoding:'async'}));
+ function ModuleHero({item,artwork:{theme,...image}}){
+  return h('header',{className:'rc-module-hero rc-module-hero--'+theme},
+   h('div',{className:'rc-wrap rc-module-hero-inner'},
+    h('div',{className:'rc-module-hero-copy'},h('h1',null,item.name),
+     h('p',{className:'rc-module-hero-english',lang:'en',dir:'ltr'},item.en),
+     h('p',{className:'rc-module-hero-description'},item.summary)),
+    h('img',{...image,alt:'',decoding:'async'})));
  }
- function ModulePartCards({files}){
+ function ModulePartCards({files=[]}){
   return h('nav',{className:'rc-module-card-grid','aria-label':'أجزاء الوحدة'},
-   learningParts.map((part,index)=>h('a',{key:files[index],href:'/assets/modules/'+files[index],className:'rc-module-card'},
-    h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.65,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:part.path})),
-    h('h2',null,part.title),h('p',null,part.description))));
+   learningParts.map((part,index)=>{
+    const file=files[index];
+    const attrs=file?{href:'/assets/modules/'+file}:{role:'link','aria-disabled':true};
+    return h(file?'a':'span',{...attrs,key:part.title,className:'rc-module-card'},
+     h('div',{className:'rc-module-card-top'},
+      h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.65,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:part.path})),
+      h('span',{className:'rc-module-card-number','aria-hidden':true},'٠١٢٣٤'[index+1])),
+     h('h2',null,part.title),h('p',null,part.description),
+     file?h('svg',{className:'rc-module-card-arrow',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.75,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M19 12H5m6-6-6 6 6 6'})):h('small',{className:'rc-module-card-status'},'قيد الإعداد'));
+   }));
  }
  exports.default=function ModuleOrCategory(){const{id:rawId}=useParams();const id=rawId==='mixed'?'mixed-methods':rawId==='pre-experimental'?'quasi-experimental':rawId;const category=catalog.find(c=>c.id===id);const item=catalog.flatMap(c=>c.items).find(i=>i.id===id);if(id==='descriptive'||(!category&&!item))return h(Original);
-  return h('div',{className:'rc-category-page rc-wrap'},h('nav',{className:'rc-breadcrumbs','aria-label':'مسار التنقل'},h(Link,{to:'/library'},'مكتبة المنهجيات'),h('span',null,'/'),h('span',null,category?category.name:item.name)),category?h(React.Fragment,null,
+  const breadcrumbs=h('nav',{className:'rc-breadcrumbs','aria-label':'مسار التنقل'},h(Link,{to:'/library'},'مكتبة المنهجيات'),h('span',null,'/'),h('span',null,category?category.name:item.name));
+  const back=h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات');
+  const files=AV[id]||PART[id];
+  const artwork=moduleArtwork[id];
+  if(artwork)return h('section',{className:'rc-illustrated-module'},
+   h('div',{className:'rc-wrap rc-module-trail'},breadcrumbs),h(ModuleHero,{item,artwork}),
+   h('div',{className:'rc-wrap rc-module-content'},h(ModulePartCards,{files}),back));
+  return h('div',{className:'rc-category-page rc-wrap'},breadcrumbs,category?h(React.Fragment,null,
    h('div',{className:'rc-category-intro rc-tone-'+category.tone},h('small',{lang:'en',dir:'ltr'},category.en),h('h1',null,category.name),h('p',null,category.description),h('span',{className:'rc-chapter-shape shape-'+catalog.indexOf(category),'aria-hidden':true},h('i'),h('i'),h('i'))),
    category.id==='quantitative'&&h('div',{className:'rc-available-inline'},h('span',null,'محتوى متاح من الإصدار الحالي'),h(Link,{to:'/library/descriptive'},'المنهج الوصفي'),h(Link,{to:'/library/quasi-experimental'},'المنهج شبه التجريبي')),
    h('div',{className:'rc-method-list'},category.items.map((i,index)=>h(React.Fragment,{key:i.id},i.group&&i.group!==category.items[index-1]?.group&&h('h2',{className:'rc-group-title'},i.group),h(Link,{to:'/library/'+i.id,className:'rc-method-row'},h('div',null,h('h2',null,i.name),h('small',{lang:'en',dir:'ltr'},i.en)),h('p',null,i.summary),h('span',{className:'rc-method-status'+(isAv(i.id)?' is-available':'')},i.id==='case-study'?'مكتمل':isAv(i.id)?'متاح':'قيد التطوير'))))),
    category.id==='other-methods'&&h('p',{className:'rc-scientific-note'},'هذا مدخل تنظيمي، وليس توجهًا بحثيًا رابعًا موازيًا للكمي والنوعي والمختلط.')
-  ):moduleArtwork[id]?h('section',{className:'rc-illustrated-module'},h(ModuleHero,{item,artwork:moduleArtwork[id]}),h(ModulePartCards,{files:AV[id]}),h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات')):h('section',{className:'rc-planned-module'},h('p',{className:'rc-kicker'},AV[id]?'منهجية متاحة':'مدخل ضمن تطوير المكتبة'),h('small',{lang:'en',dir:'ltr'},item.en),h('h1',null,item.name),h('p',{className:'rc-planned-definition'},item.summary),id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.'),AV[id]?h('nav',{className:'rc-module-parts','aria-label':'أجزاء الوحدة'},['تعرّف على المنهج','الآليات والإجراءات','دراسة تحت المجهر','تحقّق من فهمك'].map((t,k)=>h('a',{key:k,href:'/assets/modules/'+AV[id][k],className:'rc-button '+(k?'rc-button-plain':'rc-button-purple')},'٠١٢٣٤'[k+1]+' '+t))):PART[id]?h(React.Fragment,null,h('p',{className:'rc-development-note'},'أجزاء هذه الوحدة قيد الإعداد. '+['','المتاح حاليًا الجزء الأول، وبقية الأجزاء قريبًا.','المتاح حاليًا الجزآن الأول والثاني، والجزآن الثالث والرابع قريبًا.','المتاح حاليًا الأجزاء الثلاثة الأولى، والجزء الرابع قريبًا.'][PART[id].length]),h('nav',{className:'rc-module-parts','aria-label':'أجزاء الوحدة المتاحة'},['تعرّف على المنهج','الآليات والإجراءات','دراسة تحت المجهر'].slice(0,PART[id].length).map((t,k)=>h('a',{key:k,href:'/assets/modules/'+PART[id][k],className:'rc-button '+(k?'rc-button-plain':'rc-button-purple')},'٠١٢٣٤'[k+1]+' '+t)))):h('p',{className:'rc-development-note'},'المحتوى التعليمي لهذا الموديول قيد التطوير والمراجعة العلمية. يمكنك حاليًا استكشاف المنهجيات المتاحة في المكتبة.'),!AV[id]&&!PART[id]&&h('div',{className:'rc-action-row'},h(Link,{to:'/library/descriptive',className:'rc-button rc-button-purple'},'وحدة المنهج الوصفي'),h(Link,{to:'/library/quasi-experimental',className:'rc-button rc-button-plain'},'وحدة المنهج شبه التجريبي'))),h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات'));
+  ):h('section',{className:'rc-planned-module'},
+   h('p',{className:'rc-kicker'},AV[id]?'منهجية متاحة':'مدخل ضمن تطوير المكتبة'),
+   h('small',{lang:'en',dir:'ltr'},item.en),h('h1',null,item.name),h('p',{className:'rc-planned-definition'},item.summary),
+   id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.'),
+   !files&&h('p',{className:'rc-development-note'},'المحتوى التعليمي لهذا الموديول قيد التطوير والمراجعة العلمية. يمكنك حاليًا استكشاف المنهجيات المتاحة في المكتبة.'),
+   h(ModulePartCards,{files}),
+   !files&&h('div',{className:'rc-action-row'},
+    h(Link,{to:'/library/descriptive',className:'rc-button rc-button-purple'},'وحدة المنهج الوصفي'),
+    h(Link,{to:'/library/quasi-experimental',className:'rc-button rc-button-plain'},'وحدة المنهج شبه التجريبي')),back));
  };
 };
 
