@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "641030bcaeee",
+  "build": "284b129fcffd",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -16,6 +16,12 @@
     "other-methods"
   ],
   "modules": {
+    "case-study": [
+      "introduction",
+      "procedures",
+      "study",
+      "check"
+    ],
     "naturalistic": [
       "introduction",
       "procedures",
@@ -72,11 +78,6 @@
     ]
   },
   "partial_modules": {
-    "case-study": [
-      "introduction",
-      "procedures",
-      "study"
-    ],
     "cross-sectional": [
       "introduction"
     ]
