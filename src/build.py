@@ -29,6 +29,7 @@ shutil.copyfile(ROOT/'src/img/longitudinal-hero.webp',dist/'assets/img/longitudi
 shutil.copyfile(ROOT/'src/img/case-study-hero.webp',dist/'assets/img/case-study-hero.webp')
 shutil.copyfile(ROOT/'src/img/systematic-review-hero.webp',dist/'assets/img/systematic-review-hero.webp')
 shutil.copyfile(ROOT/'src/img/delphi-hero.webp',dist/'assets/img/delphi-hero.webp')
+shutil.copyfile(ROOT/'src/img/convergent-hero.webp',dist/'assets/img/convergent-hero.webp')
 for _w in (800,1200,1672):shutil.copyfile(ROOT/f'src/img/hero-{_w}.webp',dist/f'assets/img/hero-{_w}.webp')
 shutil.copyfile(ROOT/'src/modules/naturalistic-inquiry.html',dist/'assets/modules/naturalistic-inquiry.html')
 shutil.copyfile(ROOT/'src/modules/naturalistic-procedures.html',dist/'assets/modules/naturalistic-procedures.html')
