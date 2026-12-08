@@ -27,6 +27,7 @@ shutil.copyfile(ROOT/'src/img/ethnography-hero.webp',dist/'assets/img/ethnograph
 shutil.copyfile(ROOT/'src/img/historical-hero.webp',dist/'assets/img/historical-hero.webp')
 shutil.copyfile(ROOT/'src/img/longitudinal-hero.webp',dist/'assets/img/longitudinal-hero.webp')
 shutil.copyfile(ROOT/'src/img/case-study-hero.webp',dist/'assets/img/case-study-hero.webp')
+shutil.copyfile(ROOT/'src/img/systematic-review-hero.webp',dist/'assets/img/systematic-review-hero.webp')
 for _w in (800,1200,1672):shutil.copyfile(ROOT/f'src/img/hero-{_w}.webp',dist/f'assets/img/hero-{_w}.webp')
 shutil.copyfile(ROOT/'src/modules/naturalistic-inquiry.html',dist/'assets/modules/naturalistic-inquiry.html')
 shutil.copyfile(ROOT/'src/modules/naturalistic-procedures.html',dist/'assets/modules/naturalistic-procedures.html')

@@ -119,7 +119,8 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   ethnographic:{theme:'ethnographic',src:'/assets/img/ethnography-hero.webp',width:1600,height:818},
   historical:{theme:'historical',src:'/assets/img/historical-hero.webp',width:1600,height:818},
   longitudinal:{theme:'longitudinal',src:'/assets/img/longitudinal-hero.webp',width:1600,height:816},
-  'case-study':{theme:'case-study',src:'/assets/img/case-study-hero.webp',width:1755,height:896}
+  'case-study':{theme:'case-study',src:'/assets/img/case-study-hero.webp',width:1755,height:896},
+  'systematic-review':{theme:'systematic-review',src:'/assets/img/systematic-review-hero.webp',width:1755,height:896}
  };
  const learningParts=[
   {title:'تعرّف على المنهج',description:'المفهوم والخصائص والأنواع.',path:'M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15'},
