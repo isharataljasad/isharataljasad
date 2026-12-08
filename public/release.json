@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "3db69242b760",
+  "build": "b90a8be167b3",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -78,6 +78,9 @@
     ]
   },
   "partial_modules": {
+    "convergent": [
+      "introduction"
+    ],
     "cross-sectional": [
       "introduction",
       "procedures"
