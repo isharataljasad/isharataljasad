@@ -22,3 +22,10 @@
 - `PART['systematic-review']` = introduction, procedures, study؛ `partial_modules` محدثة. ج1 وج2 يربطان بج3 (شريط الأجزاء + بطاقة «ابدأ الجزء الثالث» في ج2). ج4 «قريبًا». الوحدة «قيد التطوير».
 - احتياطي: `backup-before-systematic-review-part-3`.
 - تحقق: لا محتوى من البحث الخاص للمالك في أجزاء الوحدة الثلاثة (بحث نصي).
+
+## 2026-12-08 — الجزء الرابع «تحقّق من فهمك» (v2) واكتمال الوحدة
+- اعتمده المالك وطلب دمجه.
+- الملف: `src/modules/systematic-review-check.html` ← `/assets/modules/systematic-review-check` (نسخة الجهاز: `bawsala-systematic-review-check-v2.html`، دون تعديل). مفتاح التخزين المحلي `bawsala-systematic-review-check-v1`.
+- أربعة أنشطة: متى نختار المراجعة المنهجية؟ كيف تُنفَّذ؟ كيف تتخذ القرار البحثي المناسب؟ كيف تفسّر نتائج المراجعة؟ ثم خلاصة بصرية. بلا درجات.
+- الأجزاء ١–٣ صارت تربط بالجزء الرابع في شريط الأجزاء. `AV['systematic-review']` بالأجزاء الأربعة، و`PART={}`، و`partial_modules={}` في `build.py`؛ الوحدة صارت «متاحة».
+- احتياطي: `backup-before-systematic-review-part-4`.
