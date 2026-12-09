@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -216,6 +216,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const phenomenologyStyles=__BAWSALA_PHENOMENOLOGY_CSS__,phenomenologyMarkup=__BAWSALA_PHENOMENOLOGY_HTML__;
  const crossSectionalStyles=__BAWSALA_CROSS_SECTIONAL_CSS__,crossSectionalMarkup=__BAWSALA_CROSS_SECTIONAL_HTML__;
  const quasiStyles=__BAWSALA_QUASI_CSS__,quasiMarkup=__BAWSALA_QUASI_HTML__;
+ const convergentStyles=__BAWSALA_CONVERGENT_CSS__,convergentMarkup=__BAWSALA_CONVERGENT_HTML__;
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
@@ -282,6 +283,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   if(id==='phenomenological')return h(StandalonePage,{className:'rc-phenomenology-page',styles:phenomenologyStyles,markup:phenomenologyMarkup});
   if(id==='cross-sectional')return h(StandalonePage,{className:'rc-cross-sectional-page',styles:crossSectionalStyles,markup:crossSectionalMarkup});
   if(id==='quasi-experimental')return h(StandalonePage,{className:'rc-quasi-experimental-page',styles:quasiStyles,markup:quasiMarkup});
+  if(id==='convergent')return h(StandalonePage,{className:'rc-convergent-page',styles:convergentStyles,markup:convergentMarkup});
   const artwork=moduleArtwork[id];
   const scientificNote=id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.');
   if(artwork)return h('section',{className:'rc-illustrated-module'},
