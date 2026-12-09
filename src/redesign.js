@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -203,10 +203,11 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const React=require('react'),h=React.createElement,{Link,useParams}=require('react-router-dom'),{catalog}=require('../data/researchCatalog'),Original=require('./OriginalModulePage').default;
  const {StandalonePage}=require('../components/StandalonePage');
  const quantitativeStyles=__BAWSALA_QUANTITATIVE_CSS__,quantitativeMarkup=__BAWSALA_QUANTITATIVE_HTML__;
- function setupQuantitative(shadow){
+ const qualitativeStyles=__BAWSALA_QUALITATIVE_CSS__,qualitativeMarkup=__BAWSALA_QUALITATIVE_HTML__;
+ function setupCategoryStatus(shadow){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
-   const available=isAv(id),complete=id==='cross-sectional'&&available;
+   const available=isAv(id),complete=available&&['case-study','cross-sectional','convergent'].includes(id);
    status.classList.toggle('is-available',available);
    status.classList.toggle('is-done',complete);
    status.textContent=complete?'مكتمل':available?'متاح':'قيد التطوير';
@@ -251,7 +252,8 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
    }));
  }
  exports.default=function ModuleOrCategory(){const{id:rawId}=useParams();const id=rawId==='mixed'?'mixed-methods':rawId==='pre-experimental'?'quasi-experimental':rawId;const category=catalog.find(c=>c.id===id);const item=catalog.flatMap(c=>c.items).find(i=>i.id===id);if(id==='descriptive'||(!category&&!item))return h(Original);
-  if(category?.id==='quantitative')return h(StandalonePage,{className:'rc-quantitative-page',styles:quantitativeStyles,markup:quantitativeMarkup,setup:setupQuantitative});
+  if(category?.id==='quantitative')return h(StandalonePage,{className:'rc-quantitative-page',styles:quantitativeStyles,markup:quantitativeMarkup,setup:setupCategoryStatus});
+  if(category?.id==='qualitative')return h(StandalonePage,{className:'rc-qualitative-page',styles:qualitativeStyles,markup:qualitativeMarkup,setup:setupCategoryStatus});
   const breadcrumbs=h('nav',{className:'rc-breadcrumbs','aria-label':'مسار التنقل'},h(Link,{to:'/library'},'مكتبة المنهجيات'),h('span',null,'/'),h('span',null,category?category.name:item.name));
   const back=h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات');
   const files=AV[id]||PART[id];
