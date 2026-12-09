@@ -5,7 +5,7 @@ source=(ROOT/'src/baseline.html').read_text(encoding='utf-8')
 css=re.search(r'<style>([\s\S]+?)</style>',source)[1]
 runtime=re.search(r'<script type="module">([\s\S]+?)</script>',source)[1]
 overrides=(ROOT/'src/redesign.js').read_text(encoding='utf-8')
-for marker, page_asset in [('__BAWSALA_HOME_V3_CSS__','home-v3.css'),('__BAWSALA_HOME_V3_HTML__','home-v3.html'), ('__BAWSALA_LIBRARY_CSS__','library-v3.css'), ('__BAWSALA_LIBRARY_HTML__','library-v3.html'), ('__BAWSALA_QUANTITATIVE_CSS__','quantitative.css'), ('__BAWSALA_QUANTITATIVE_HTML__','quantitative.html'), ('__BAWSALA_QUALITATIVE_CSS__','qualitative.css'), ('__BAWSALA_QUALITATIVE_HTML__','qualitative.html'), ('__BAWSALA_MIXED_CSS__','mixed.css'), ('__BAWSALA_MIXED_HTML__','mixed.html')]:
+for marker, page_asset in [('__BAWSALA_HOME_V3_CSS__','home-v3.css'),('__BAWSALA_HOME_V3_HTML__','home-v3.html'), ('__BAWSALA_LIBRARY_CSS__','library-v3.css'), ('__BAWSALA_LIBRARY_HTML__','library-v3.html'), ('__BAWSALA_QUANTITATIVE_CSS__','quantitative.css'), ('__BAWSALA_QUANTITATIVE_HTML__','quantitative.html'), ('__BAWSALA_QUALITATIVE_CSS__','qualitative.css'), ('__BAWSALA_QUALITATIVE_HTML__','qualitative.html'), ('__BAWSALA_MIXED_CSS__','mixed.css'), ('__BAWSALA_MIXED_HTML__','mixed.html'), ('__BAWSALA_OTHER_CSS__','other-methods.css'), ('__BAWSALA_OTHER_HTML__','other-methods.html')]:
     page_source=(ROOT/'src'/page_asset).read_text(encoding='utf-8')
     overrides=overrides.replace(marker,json.dumps(page_source,ensure_ascii=False),1)
 needle='rd("/src/main.js")'
@@ -25,7 +25,7 @@ page=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><m
 (dist/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#42217d"/><path d="M18 17h28v12H30v18H18z" fill="#dcff72"/><circle cx="42" cy="42" r="7" fill="#ff9c89"/></svg>',encoding='utf-8')
 (dist/'assets/modules').mkdir(parents=True,exist_ok=True)
 (dist/'assets/img').mkdir(parents=True,exist_ok=True)
-for name in ('home-v3-hero-900.webp','home-v3-hero-1672.webp','library-hero.webp','quantitative-hero.webp','qualitative-hero.webp','mixed-hero.webp'):
+for name in ('home-v3-hero-900.webp','home-v3-hero-1672.webp','library-hero.webp','quantitative-hero.webp','qualitative-hero.webp','mixed-hero.webp','other-methods-hero.webp'):
     shutil.copyfile(ROOT/'src/img'/name,dist/'assets/img'/name)
 shutil.copyfile(ROOT/'src/img/experimental-hero.webp',dist/'assets/img/experimental-hero.webp')
 shutil.copyfile(ROOT/'src/img/ethnography-hero.webp',dist/'assets/img/ethnography-hero.webp')

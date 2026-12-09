@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -205,6 +205,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const quantitativeStyles=__BAWSALA_QUANTITATIVE_CSS__,quantitativeMarkup=__BAWSALA_QUANTITATIVE_HTML__;
  const qualitativeStyles=__BAWSALA_QUALITATIVE_CSS__,qualitativeMarkup=__BAWSALA_QUALITATIVE_HTML__;
  const mixedStyles=__BAWSALA_MIXED_CSS__,mixedMarkup=__BAWSALA_MIXED_HTML__;
+ const otherStyles=__BAWSALA_OTHER_CSS__,otherMarkup=__BAWSALA_OTHER_HTML__;
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
@@ -257,6 +258,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   if(category?.id==='quantitative')return h(StandalonePage,{className:'rc-quantitative-page',styles:quantitativeStyles,markup:quantitativeMarkup,setup:setupQuantitativeStatus});
   if(category?.id==='qualitative')return h(StandalonePage,{className:'rc-qualitative-page',styles:qualitativeStyles,markup:qualitativeMarkup,setup:setupCategoryStatus});
   if(category?.id==='mixed-methods')return h(StandalonePage,{className:'rc-mixed-page',styles:mixedStyles,markup:mixedMarkup,setup:setupCategoryStatus});
+  if(category?.id==='other-methods')return h(StandalonePage,{className:'rc-other-methods-page',styles:otherStyles,markup:otherMarkup,setup:setupCategoryStatus});
   const breadcrumbs=h('nav',{className:'rc-breadcrumbs','aria-label':'مسار التنقل'},h(Link,{to:'/library'},'مكتبة المنهجيات'),h('span',null,'/'),h('span',null,category?category.name:item.name));
   const back=h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات');
   const files=AV[id]||PART[id];
