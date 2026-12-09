@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/compass','/compass/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/','/library/correlational','/library/correlational/','/library/historical','/library/historical/','/library/systematic-review','/library/systematic-review/','/library/delphi','/library/delphi/','/library/action-research','/library/action-research/','/library/documentary','/library/documentary/','/library/content-analysis','/library/content-analysis/','/library/explanatory-sequential','/library/explanatory-sequential/','/library/exploratory-sequential','/library/exploratory-sequential/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/compass','/compass/','/challenge','/challenge/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/','/library/correlational','/library/correlational/','/library/historical','/library/historical/','/library/systematic-review','/library/systematic-review/','/library/delphi','/library/delphi/','/library/action-research','/library/action-research/','/library/documentary','/library/documentary/','/library/content-analysis','/library/content-analysis/','/library/explanatory-sequential','/library/explanatory-sequential/','/library/exploratory-sequential','/library/exploratory-sequential/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -469,5 +469,108 @@ D['/src/pages/CompassPage.js']=function(require,module,exports){
   const setup=React.useCallback(shadow=>bindCompass(shadow,model,refresh),[]);
   React.useLayoutEffect(()=>refresh.current?.(),[compass]);
   return h(StandalonePage,{className:'rc-compass-page',styles,markup,setup});
+ };
+};
+
+D['/src/pages/ChallengePage.js']=function(require,module,exports){
+ Object.defineProperty(exports,'__esModule',{value:true});
+ const {createElement:h}=require('react');
+ const {StandalonePage}=require('../components/StandalonePage');
+ const {PICK_CHALLENGES,SPOT_ERROR_CHALLENGES}=require('../data/challenges');
+ const {challengeSolvedKey,addSolvedCase}=require('../features/challenges/session');
+ const styles=__BAWSALA_CHALLENGE_CSS__, markup=__BAWSALA_CHALLENGE_HTML__;
+ const modes={
+  choose:{key:'pick',cases:PICK_CHALLENGES,title:'اختر المنهجية الأقرب'},
+  error:{key:'spot-error',cases:SPOT_ERROR_CHALLENGES,title:'اكتشف الخطأ'}
+ };
+ function setup(shadow){
+  const $=id=>shadow.getElementById(id);
+  const controller=new AbortController(), listener={signal:controller.signal};
+  const modeButtons=[...shadow.querySelectorAll('.ch-mode')];
+  const letters=['أ','ب','ج','د','هـ'];
+  let mode='choose',index=0,selected=null,solved=new Set();
+  const current=()=>modes[mode].cases[index];
+  const number=n=>n.toLocaleString('ar-EG');
+  function drawProgress(){
+   const total=modes[mode].cases.length;
+   $('ch-counter').textContent=Math.min(index+1,total)+' / '+total;
+   $('ch-stations').replaceChildren(...Array.from({length:total},(_,position)=>{
+    const item=document.createElement('li'),badge=document.createElement('span');
+    item.className=position<index?'done':position===index?'now':'';
+    badge.className='ch-st';badge.textContent=position<index?'✓':number(position+1);
+    item.append(badge);return item;
+   }));
+  }
+  function drawCase(moveFocus=false){
+   selected=null;
+   const item=current(),spot=item.kind==='spot-error';
+   drawProgress();
+   $('ch-play').hidden=false;$('ch-done').hidden=true;
+   $('ch-case-tag').textContent=spot?'الموقف البحثي':'السؤال البحثي';
+   $('ch-facts').hidden=!spot;
+   $('ch-research-question').textContent=item.researchQuestion??'';
+   $('ch-chosen-method').textContent=item.chosenMethodology??'';
+   $('ch-prompt').textContent=item.prompt;
+   $('ch-hint').hidden=spot;
+   $('ch-fb').hidden=true;$('ch-actions').hidden=true;
+   $('ch-opts').replaceChildren(...item.options.map((option,position)=>{
+    const button=$('ch-option-template').content.firstElementChild.cloneNode(true);
+    button.dataset.option=option.id;
+    button.querySelector('.option__marker').dataset.l=letters[position]??number(position+1);
+    button.querySelector('.option__label').textContent=option.label;
+    return button;
+   }));
+   if(moveFocus)$('ch-prompt').focus();
+  }
+  function setMode(next){
+   mode=next;index=0;
+   for(const button of modeButtons){
+    const active=button.dataset.mode===mode;
+    button.classList.toggle('is-active',active);
+    button.setAttribute('aria-pressed',String(active));
+   }
+   drawCase(true);
+  }
+  $('ch-opts').addEventListener('click',event=>{
+   const button=event.target.closest('button[data-option]');
+   if(!button||selected)return;
+   const item=current(),answer=item.options.find(option=>option.id===button.dataset.option);
+   selected=answer.id;
+   for(const [position,option] of item.options.entries()){
+    const control=$('ch-opts').children[position],picked=option.id===selected;
+    control.disabled=true;control.setAttribute('aria-pressed',String(picked));
+    control.classList.add(option.correct?'is-right':picked?'is-picked-wrong':'is-dim');
+   }
+   if(answer.correct)solved=addSolvedCase(solved,challengeSolvedKey(modes[mode].key,item.id));
+   $('ch-tally-n').textContent=solved.size;
+   $('ch-fb').className='ch-fb '+(answer.correct?'ok':'warm');
+   $('ch-fb-icon').textContent=answer.correct?'✓':'!';
+   $('ch-fb-title').textContent=answer.correct?'تمييز دقيق':'ليست الإجابة المقصودة';
+   $('ch-fb-text').textContent=answer.feedback;
+   $('ch-takeaway').textContent=item.takeaway??'';
+   $('ch-takeaway').hidden=!item.takeaway;
+   $('ch-fb').hidden=false;$('ch-actions').hidden=false;
+   $('ch-next').textContent=index+1<modes[mode].cases.length?'الحالة التالية':'إنهاء النشاط';
+   $('ch-next').focus({preventScroll:true});
+  },listener);
+  $('ch-next').addEventListener('click',()=>{
+   index++;
+   if(current()){drawCase(true);return;}
+   drawProgress();
+   $('ch-play').hidden=true;$('ch-done').hidden=false;
+   $('ch-done-sum').textContent='عدد الحالات في نشاط «'+modes[mode].title+'»: '+number(index)+'.';
+   $('ch-done-title').focus();
+  },listener);
+  $('ch-retry').addEventListener('click',()=>drawCase(true),listener);
+  $('ch-again').addEventListener('click',()=>{index=0;drawCase(true);},listener);
+  $('ch-switch').addEventListener('click',()=>setMode(mode==='choose'?'error':'choose'),listener);
+  for(const button of modeButtons){
+   button.addEventListener('click',()=>setMode(button.dataset.mode),listener);
+  }
+  drawCase();
+  return ()=>controller.abort();
+ }
+ exports.default=function ChallengePage(){
+  return h(StandalonePage,{className:'rc-challenge-page',styles,markup,setup});
  };
 };
