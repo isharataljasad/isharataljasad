@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/','/library/correlational','/library/correlational/','/library/historical','/library/historical/','/library/systematic-review','/library/systematic-review/','/library/delphi','/library/delphi/','/library/action-research','/library/action-research/','/library/documentary','/library/documentary/','/library/content-analysis','/library/content-analysis/','/library/explanatory-sequential','/library/explanatory-sequential/','/library/exploratory-sequential','/library/exploratory-sequential/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/compass','/compass/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/','/library/correlational','/library/correlational/','/library/historical','/library/historical/','/library/systematic-review','/library/systematic-review/','/library/delphi','/library/delphi/','/library/action-research','/library/action-research/','/library/documentary','/library/documentary/','/library/content-analysis','/library/content-analysis/','/library/explanatory-sequential','/library/explanatory-sequential/','/library/exploratory-sequential','/library/exploratory-sequential/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -320,5 +320,154 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
    !files&&h('div',{className:'rc-action-row'},
     h(Link,{to:'/library/descriptive',className:'rc-button rc-button-purple'},'وحدة المنهج الوصفي'),
     h(Link,{to:'/library/quasi-experimental',className:'rc-button rc-button-plain'},'وحدة المنهج شبه التجريبي')),back));
+ };
+};
+
+D['/src/pages/CompassPage.js']=function(require,module,exports){
+ Object.defineProperty(exports,'__esModule',{value:true});
+ const React=require('react'),h=React.createElement,{StandalonePage}=require('../components/StandalonePage');
+ const {useCompass}=require('../features/compass/CompassContext');
+ const {visibleQuestions,nextUnanswered}=require('../features/compass/engine');
+ const {METHODOLOGY_BY_ID}=require('../data/methodologies');
+ const {secondaryRelationNote}=require('../data/methodologyRelations');
+ const {catalog}=require('../data/researchCatalog');
+ const styles=__BAWSALA_COMPASS_CSS__,markup=__BAWSALA_COMPASS_HTML__;
+ const number=n=>n.toLocaleString('ar-SA');
+ const known=new Set(['descriptive',...catalog.flatMap(category=>[category.id,...category.items.map(item=>item.id)])]);
+ const target=id=>known.has(id)?'#/library/'+id:id==='mixed'?'#/library/mixed-methods':'#/library';
+ const colors=['#d6f36a','#d8c9f7','#a9c6ff','#f4c5b5','#9fe3d0','#f5e6a3'];
+ const headingIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5z" fill="currentColor"/></svg>';
+ const append=(parent,tag,text,className)=>{
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text)node.textContent=text;
+  parent.append(node);return node;
+ };
+ function bindCompass(shadow,model,refresh){
+  const $=id=>shadow.getElementById(id);
+  const input=$('cp-text'),options=$('cp-opts'),next=$('cp-next'),questionTitle=$('cp-q');
+  const main=shadow.querySelector('.cp'),resultTitle=$('cp-res-name');
+  const resultExtra=append(shadow.querySelector('.cp-why'),'div','','cp-result-extra');
+  const controller=new AbortController(),listener={signal:controller.signal};
+  let started=Object.keys(model.current.answers).length>0;
+  let displayedQuestion,selected,pendingFocus=false;
+  input.value=model.current.idea;
+  questionTitle.tabIndex=-1;resultTitle.tabIndex=-1;
+  options.setAttribute('aria-labelledby','cp-q');
+  const state=value=>{
+   main.dataset.state=value;
+   for(const part of ['intro','quiz','result'])$('cp-'+part).hidden=part!==value;
+  };
+  function choose(button,focus=false){
+   selected=button.dataset.option;next.disabled=false;
+   for(const item of options.children){
+    item.tabIndex=item===button?0:-1;
+    item.setAttribute('aria-checked',String(item===button));
+   }
+   if(focus)button.focus();
+  }
+  function renderQuestion(answers){
+   const question=nextUnanswered(answers);
+   if(!question)return;
+   if(displayedQuestion!==question.id){
+    displayedQuestion=question.id;selected=undefined;next.disabled=true;
+    questionTitle.textContent=question.title;
+    $('cp-question-help').textContent=question.help||'';
+    options.replaceChildren();
+    question.options.forEach((option,index)=>{
+     const b=append(options,'button','','cp-opt');
+     b.type='button';b.dataset.option=option.id;b.tabIndex=index===0?0:-1;
+     b.setAttribute('role','radio');b.setAttribute('aria-checked','false');
+     b.style.setProperty('--c',colors[index%colors.length]);
+     append(b,'span','','cp-opt-ic').innerHTML=headingIcon;
+     const text=append(b,'span');append(text,'b',option.label);
+     if(option.hint)append(text,'small',option.hint);
+    });
+   }
+   const questions=visibleQuestions(answers),current=questions.findIndex(q=>q.id===question.id);
+   const total=Math.max(current+1,questions.length,4),steps=$('cp-steps');
+   steps.replaceChildren();
+   for(let i=0;i<total;i++){
+    const n=append(steps,'li',i<current?'✓':number(i+1),i<current?'done':i===current?'now':'');
+    if(i===current)n.innerHTML=headingIcon;
+   }
+   $('cp-trail-fill').style.width=(current/(total-1)*100)+'%';
+   $('cp-step-label').textContent='المحطة '+number(current+1);
+   if(pendingFocus){questionTitle.focus({preventScroll:true});pendingFocus=false;}
+  }
+  function renderResult(result,answers){
+   const mainMethod=METHODOLOGY_BY_ID[result.primary],alternative=METHODOLOGY_BY_ID[result.secondary];
+   resultTitle.textContent=mainMethod?.name||'لم تتضح إشارة منهجية كافية بعد';
+   $('cp-res-cat').textContent=mainMethod?.family||'النتيجة غير حاسمة';
+   const link=$('cp-res-link');
+   link.setAttribute('href',mainMethod?target(mainMethod.id):'#/toolkit?item=questions');
+   link.textContent=mainMethod?(target(mainMethod.id)==='#/library'?'تصفّح المكتبة':'استكشف هذه المنهجية'):'راجع صياغة سؤالك البحثي';
+   const why=$('cp-why');why.replaceChildren();
+   for(const reason of result.reasons)append(why,'li',reason);
+   resultExtra.replaceChildren();
+   if(mainMethod)append(resultExtra,'p',mainMethod.summary);
+   if(result.lowConfidence)append(resultExtra,'p','إجاباتك تحتمل أكثر من اتجاه منهجي. راجع صياغة سؤالك أو ناقشه مع مشرفك.');
+   if(mainMethod&&alternative){
+    const p=append(resultExtra,'p');
+    const a=append(p,'a','استكشف أيضًا: '+alternative.name);
+    a.setAttribute('href',target(alternative.id));
+    append(resultExtra,'p',secondaryRelationNote(mainMethod.id,alternative.id));
+   }
+   append(resultExtra,'p',result.disclaimer);
+   const summary=append(resultExtra,'details');
+   append(summary,'summary','خلاصة إجاباتك');
+   const list=append(summary,'dl');
+   for(const q of visibleQuestions(answers)){
+    const option=q.options.find(o=>o.id===answers[q.id]);
+    if(option){append(list,'dt',q.title);append(list,'dd',option.label);}
+   }
+   if(pendingFocus){resultTitle.focus({preventScroll:true});pendingFocus=false;}
+  }
+  const render=()=>{
+   const {idea,answers,result}=model.current;
+   const view=started?(result?'result':'quiz'):'intro';
+   state(view);
+   $('cp-pinned').hidden=!idea.trim();$('cp-pinned-text').textContent=idea.trim();
+   if(view==='quiz')renderQuestion(answers);
+   if(view==='result')renderResult(result,answers);
+  };
+  input.addEventListener('input',()=>model.current.setIdea(input.value),listener);
+  $('cp-start').addEventListener('click',()=>{
+   started=true;pendingFocus=true;render();
+  },listener);
+  options.addEventListener('click',event=>{
+   const button=event.target.closest('button[data-option]');
+   if(button)choose(button);
+  },listener);
+  options.addEventListener('keydown',event=>{
+   const directions={ArrowRight:-1,ArrowLeft:1,ArrowUp:-1,ArrowDown:1};
+   const buttons=[...options.children],index=buttons.indexOf(event.target);
+   if(index<0||!(event.key in directions))return;
+   event.preventDefault();
+   choose(buttons[(index+directions[event.key]+buttons.length)%buttons.length],true);
+  },listener);
+  next.addEventListener('click',()=>{
+   const q=nextUnanswered(model.current.answers);
+   if(q&&selected){pendingFocus=true;model.current.answer(q.id,selected);}
+  },listener);
+  $('cp-prev').addEventListener('click',()=>{
+   const {answers,undo}=model.current;
+   const previous=visibleQuestions(answers).filter(q=>answers[q.id]).at(-1);
+   if(previous){pendingFocus=true;undo(previous.id);}
+   else{started=false;render();$('cp-start').focus();}
+  },listener);
+  $('cp-restart').addEventListener('click',()=>{
+   started=false;displayedQuestion=undefined;selected=undefined;input.value='';
+   model.current.reset();state('intro');input.focus();
+  },listener);
+  refresh.current=render;render();
+  return ()=>{controller.abort();refresh.current=null;};
+ }
+ exports.default=function Compass(){
+  const compass=useCompass(),model=React.useRef(compass),refresh=React.useRef();
+  model.current=compass;
+  const setup=React.useCallback(shadow=>bindCompass(shadow,model,refresh),[]);
+  React.useLayoutEffect(()=>refresh.current?.(),[compass]);
+  return h(StandalonePage,{className:'rc-compass-page',styles,markup,setup});
  };
 };
