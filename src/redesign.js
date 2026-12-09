@@ -63,30 +63,27 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return useLocation().pathname==='/'?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
 
-D['/src/pages/HomePage.js']=function(require,module,exports){
+D['/src/components/StandalonePage.js']=function(require,module,exports){
  Object.defineProperty(exports,'__esModule',{value:true});
  const React=require('react'),h=React.createElement,{useNavigate}=require('react-router-dom');
- const {useCompass}=require('../features/compass/CompassContext');
- const goals=['describe','lived-experience','effect','relationship'];
- const homeStyles=__BAWSALA_HOME_V3_CSS__;
- const homeMarkup=__BAWSALA_HOME_V3_HTML__;
- exports.default=function Home(){
-  const host=React.useRef(null),navigate=useNavigate(),compass=useCompass();
+ exports.StandalonePage=function StandalonePage({className,styles,markup,setup,onIntent}){
+  const host=React.useRef(null),navigate=useNavigate();
   React.useLayoutEffect(()=>{
    const shadow=host.current.shadowRoot||host.current.attachShadow({mode:'open'});
    const view=document.createElement('template');
-   view.innerHTML=homeMarkup;
+   view.innerHTML=markup;
    const style=document.createElement('style');
-   style.textContent=homeStyles;
+   style.textContent=styles;
    shadow.replaceChildren(style,view.content);
    const header=shadow.querySelector('.rc-header'),toggle=shadow.querySelector('.rc-menu-toggle');
    const nav=shadow.querySelector('#rc-navigation'),main=shadow.querySelector('main');
    const intents=[...shadow.querySelectorAll('.rc-intent-picker button')];
+   const cleanup=setup?.(shadow);
    const setMenu=open=>{
     toggle.setAttribute('aria-expanded',String(open));
     nav.classList.toggle('is-open',open);
@@ -105,7 +102,7 @@ D['/src/pages/HomePage.js']=function(require,module,exports){
      setMenu(!nav.classList.contains('is-open'));return;
     }
     const goal=intents.indexOf(event.target.closest('button'));
-    if(goal>=0){compass.startWithGoal(goals[goal]);navigate('/compass');return;}
+    if(goal>=0){onIntent(goal);navigate('/compass');return;}
     const link=event.target.closest('a[href^="#/"]');
     if(link&&!event.defaultPrevented&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
      event.preventDefault();setMenu(false);navigate(link.getAttribute('href').slice(1));
@@ -120,26 +117,84 @@ D['/src/pages/HomePage.js']=function(require,module,exports){
    window.addEventListener('scroll',onScroll,{passive:true});
    onScroll();
    return ()=>{
+    cleanup?.();
     observer?.disconnect();
     shadow.removeEventListener('click',onClick);
     shadow.removeEventListener('keydown',onKey);
     window.removeEventListener('scroll',onScroll);
    };
-  },[compass,navigate]);
-  return h('div',{className:'rc-home-v3',ref:host});
+  },[markup,navigate,onIntent,setup,styles]);
+  return h('div',{className,ref:host});
+ };
+};
+
+D['/src/pages/HomePage.js']=function(require,module,exports){
+ Object.defineProperty(exports,'__esModule',{value:true});
+ const React=require('react'),{StandalonePage}=require('../components/StandalonePage');
+ const {useCompass}=require('../features/compass/CompassContext');
+ const goals=['describe','lived-experience','effect','relationship'];
+ const styles=__BAWSALA_HOME_V3_CSS__,markup=__BAWSALA_HOME_V3_HTML__;
+ exports.default=function Home(){
+  const compass=useCompass();
+  const onIntent=React.useCallback(index=>compass.startWithGoal(goals[index]),[compass]);
+  return React.createElement(StandalonePage,{className:'rc-home-v3',styles,markup,onIntent});
  };
 };
 
 const AV={'convergent':['convergent-introduction','convergent-procedures','convergent-study','convergent-check'],'cross-sectional':['cross-sectional-introduction','cross-sectional-procedures','cross-sectional-study','cross-sectional-check'],'case-study':['case-study-introduction','case-study-procedures','case-study-study','case-study-check'],naturalistic:['naturalistic-inquiry','naturalistic-procedures','naturalistic-study','naturalistic-check'],ethnographic:['ethnography-introduction','ethnography-procedures','ethnography-study','ethnography-check'],survey:['survey-introduction','survey-procedures','survey-study','survey-check'],experimental:['experimental-introduction','experimental-procedures','experimental-study','experimental-check'],longitudinal:['longitudinal-introduction','longitudinal-procedures','longitudinal-study','longitudinal-check'],historical:['historical-introduction','historical-procedures','historical-study','historical-check'],delphi:['delphi-introduction','delphi-procedures','delphi-study','delphi-check'],'systematic-review':['systematic-review-introduction','systematic-review-procedures','systematic-review-study','systematic-review-check'],'quasi-experimental':['quasi-experimental-introduction','quasi-experimental-procedures','quasi-experimental-study','quasi-experimental-check']},isAv=id=>id==='descriptive'||!!AV[id];const PART={};
 D['/src/pages/LibraryPage.js']=function(require,module,exports){
  Object.defineProperty(exports,'__esModule',{value:true});
- const React=require('react'),h=React.createElement,{Link}=require('react-router-dom'),{catalog}=require('../data/researchCatalog'),{METHODOLOGY_REGISTRY}=require('../data/methodologies');
- exports.default=function Library(){const[q,setQ]=React.useState('');const needle=q.trim().toLowerCase();const entries=[...catalog.flatMap(c=>c.items.map(i=>({...i,category:c.name}))),...METHODOLOGY_REGISTRY.filter(i=>i.status==='available').map(i=>({id:i.id,name:i.name,en:i.nameEn,summary:i.summary,category:'وحدات متاحة'}))];const all=entries.filter((item,index)=>entries.findIndex(other=>other.id===item.id)===index);const results=all.filter(i=>(i.name+' '+i.en+' '+i.summary).toLowerCase().includes(needle));return h('div',{className:'rc-library-page rc-wrap'},
-  h('div',{className:'rc-page-intro'},h('p',{className:'rc-kicker'},'مكتبة المنهجيات'),h('h1',null,'ما المدخل الأقرب',h('br'),h('em',null,'إلى سؤالك؟')),h('p',null,'استكشف المداخل الأربعة، أو ابحث مباشرة عن منهج أو تصميم.'),h('label',{className:'rc-search'},h('span',null,'البحث في المكتبة'),h('input',{type:'search',value:q,onChange:e=>setQ(e.target.value),placeholder:'اسم المنهج بالعربية أو الإنجليزية','aria-label':'ابحث عن منهج أو تصميم'}))),
-  needle?h('section',{'aria-label':'نتائج البحث','aria-live':'polite',className:'rc-method-list'},h('p',{className:'rc-result-count'},results.length?'نتائج البحث':'لا توجد نتائج مطابقة. جرّب مصطلحًا آخر.'),results.map((i,k)=>h(Link,{key:i.id+k,to:'/library/'+i.id,className:'rc-method-row'},h('div',null,h('h2',null,i.name),h('small',{lang:'en',dir:'ltr'},i.en)),h('p',null,i.summary),h('span',{className:'rc-method-status'+(isAv(i.id)?' is-available':'')},(i.id==='case-study'||i.id==='cross-sectional'||i.id==='convergent')?'مكتمل':isAv(i.id)?'متاح':'قيد التطوير')))):
-  h('div',{className:'rc-library-bands'},catalog.map(c=>h(Link,{to:'/library/'+c.id,key:c.id,className:'rc-library-band rc-tone-'+c.tone},h('div',null,h('small',{lang:'en',dir:'ltr'},c.en),h('h2',null,c.name)),h('p',null,c.description),h('span',{className:'rc-band-cue'},'استكشف المدخل'),h('span',{className:'rc-chapter-shape shape-'+catalog.indexOf(c),'aria-hidden':true},h('i'),h('i'),h('i'))))),
-  h('p',{className:'rc-scientific-note'},'هذه هيكلة تنظيمية وتعليمية؛ بعض المنهجيات والأساليب تتقاطع مع أكثر من توجه بحثي.'),h('div',{className:'rc-available-inline'},h('span',null,'متاح حاليًا'),h(Link,{to:'/library/descriptive'},'المنهج الوصفي'),catalog.flatMap(c=>c.items).filter(i=>AV[i.id]).map(i=>h(Link,{key:i.id,to:'/library/'+i.id},i.name)))
- );};
+ const h=require('react').createElement,{StandalonePage}=require('../components/StandalonePage');
+ const {catalog}=require('../data/researchCatalog'),{METHODOLOGY_REGISTRY}=require('../data/methodologies');
+ const styles=__BAWSALA_LIBRARY_CSS__,markup=__BAWSALA_LIBRARY_HTML__;
+ const norm=text=>text.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+ function setup(shadow){
+  const grid=shadow.querySelector('.rc-available-inline'),input=shadow.querySelector('.rc-search input');
+  const section=shadow.querySelector('#available'),status=shadow.querySelector('.rc-search-status');
+  const empty=shadow.querySelector('.rc-empty'),count=shadow.querySelector('#rc-count');
+  const label=shadow.querySelector('#available h2'),bands=[...shadow.querySelectorAll('.rc-library-band')];
+  const cards=[...grid.querySelectorAll('.rc-method')];
+  const existing=new Map(cards.map(card=>[card.getAttribute('href').split('/').at(-1),card]));
+  const entries=new Map(catalog.flatMap(category=>category.items).map(item=>[item.id,item]));
+  METHODOLOGY_REGISTRY.filter(item=>item.status==='available').forEach(item=>{
+   if(!entries.has(item.id))entries.set(item.id,{id:item.id,name:item.name,en:item.nameEn,summary:item.summary});
+  });
+  const rows=[...new Set([...existing.keys(),...entries.keys()])].map(id=>{
+   const item=entries.get(id),card=existing.get(id)||cards[0].cloneNode(true);
+   if(!existing.has(id)){
+    card.setAttribute('href','#/library/'+id);
+    delete card.dataset.q;
+    card.querySelector('.rc-method-tx b').textContent=item.name;
+    card.querySelector('.rc-method-tx small').textContent=item.en;
+    grid.append(card);
+   }
+   const available=isAv(id)||!!PART[id];
+   if(!isAv(id)||['case-study','cross-sectional','convergent'].includes(id)){
+    const badge=document.createElement('span');
+    badge.className='rc-method-state';
+    badge.textContent=isAv(id)?'مكتمل':'قيد التطوير';
+    card.querySelector('.rc-method-tx').append(badge);
+   }
+   return {card,available,index:norm([card.dataset.q,card.textContent,item?.summary].filter(Boolean).join(' '))};
+  });
+  empty.textContent='لا توجد نتائج مطابقة. جرّب كلمة أخرى، أو تصفّح المداخل الأربعة.';
+  const search=()=>{
+   const q=norm(input.value);let visible=0;
+   for(const row of rows){
+    row.card.hidden=q?!row.index.includes(q):!row.available;
+    if(!row.card.hidden)visible++;
+   }
+   bands.forEach(band=>band.classList.toggle('is-dim',!!q&&!norm(band.textContent).includes(q)));
+   label.textContent=q?'نتائج البحث':'متاح حاليًا';
+   count.textContent=visible;
+   empty.classList.toggle('show',visible===0);
+   status.textContent=q?(visible?visible+' من المنهجيات تطابق بحثك':'لا توجد نتائج مطابقة'):'';
+  };
+  const onKey=event=>{if(event.key==='Enter'){event.preventDefault();section.scrollIntoView({behavior:'smooth'});}};
+  input.addEventListener('input',search);input.addEventListener('keydown',onKey);search();
+  return ()=>{input.removeEventListener('input',search);input.removeEventListener('keydown',onKey);};
+ }
+ exports.default=function Library(){return h(StandalonePage,{className:'rc-library-v3',styles,markup,setup});};
 };
 
 D['/src/pages/OriginalModulePage.js']=D['/src/pages/ModulePage.js'];
