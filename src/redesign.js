@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/','/library/correlational','/library/correlational/','/library/historical','/library/historical/','/library/systematic-review','/library/systematic-review/','/library/delphi','/library/delphi/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/','/library/phenomenological','/library/phenomenological/','/library/cross-sectional','/library/cross-sectional/','/library/quasi-experimental','/library/quasi-experimental/','/library/pre-experimental','/library/pre-experimental/','/library/convergent','/library/convergent/','/library/correlational','/library/correlational/','/library/historical','/library/historical/','/library/systematic-review','/library/systematic-review/','/library/delphi','/library/delphi/','/library/action-research','/library/action-research/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -221,6 +221,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const historicalStyles=__BAWSALA_HISTORICAL_CSS__,historicalMarkup=__BAWSALA_HISTORICAL_HTML__;
  const reviewStyles=__BAWSALA_REVIEW_CSS__,reviewMarkup=__BAWSALA_REVIEW_HTML__;
  const delphiStyles=__BAWSALA_DELPHI_CSS__,delphiMarkup=__BAWSALA_DELPHI_HTML__;
+ const actionStyles=__BAWSALA_ACTION_CSS__,actionMarkup=__BAWSALA_ACTION_HTML__;
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
@@ -292,6 +293,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   if(id==='historical')return h(StandalonePage,{className:'rc-historical-page',styles:historicalStyles,markup:historicalMarkup});
   if(id==='systematic-review')return h(StandalonePage,{className:'rc-systematic-review-page',styles:reviewStyles,markup:reviewMarkup});
   if(id==='delphi')return h(StandalonePage,{className:'rc-delphi-page',styles:delphiStyles,markup:delphiMarkup});
+  if(id==='action-research')return h(StandalonePage,{className:'rc-action-research-page',styles:actionStyles,markup:actionMarkup});
   const artwork=moduleArtwork[id];
   const scientificNote=id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.');
   if(artwork)return h('section',{className:'rc-illustrated-module'},
