@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/','/library/ethnographic','/library/ethnographic/','/library/case-study','/library/case-study/','/library/grounded-theory','/library/grounded-theory/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -212,6 +212,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const longitudinalStyles=__BAWSALA_LONGITUDINAL_CSS__,longitudinalMarkup=__BAWSALA_LONGITUDINAL_HTML__;
  const ethnographyStyles=__BAWSALA_ETHNOGRAPHY_CSS__,ethnographyMarkup=__BAWSALA_ETHNOGRAPHY_HTML__;
  const caseStudyStyles=__BAWSALA_CASE_STUDY_CSS__,caseStudyMarkup=__BAWSALA_CASE_STUDY_HTML__;
+ const groundedStyles=__BAWSALA_GROUNDED_CSS__,groundedMarkup=__BAWSALA_GROUNDED_HTML__;
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
@@ -274,6 +275,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   if(id==='longitudinal')return h(StandalonePage,{className:'rc-longitudinal-page',styles:longitudinalStyles,markup:longitudinalMarkup});
   if(id==='ethnographic')return h(StandalonePage,{className:'rc-ethnographic-page',styles:ethnographyStyles,markup:ethnographyMarkup});
   if(id==='case-study')return h(StandalonePage,{className:'rc-case-study-page',styles:caseStudyStyles,markup:caseStudyMarkup});
+  if(id==='grounded-theory')return h(StandalonePage,{className:'rc-grounded-theory-page',styles:groundedStyles,markup:groundedMarkup});
   const artwork=moduleArtwork[id];
   const scientificNote=id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.');
   if(artwork)return h('section',{className:'rc-illustrated-module'},
