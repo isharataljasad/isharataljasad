@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -207,6 +207,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const mixedStyles=__BAWSALA_MIXED_CSS__,mixedMarkup=__BAWSALA_MIXED_HTML__;
  const otherStyles=__BAWSALA_OTHER_CSS__,otherMarkup=__BAWSALA_OTHER_HTML__;
  const surveyStyles=__BAWSALA_SURVEY_CSS__,surveyMarkup=__BAWSALA_SURVEY_HTML__;
+ const experimentalStyles=__BAWSALA_EXPERIMENTAL_CSS__,experimentalMarkup=__BAWSALA_EXPERIMENTAL_HTML__;
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
@@ -264,6 +265,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   const back=h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات');
   const files=AV[id]||PART[id];
   if(id==='survey')return h(StandalonePage,{className:'rc-survey-page',styles:surveyStyles,markup:surveyMarkup});
+  if(id==='experimental')return h(StandalonePage,{className:'rc-experimental-page',styles:experimentalStyles,markup:experimentalMarkup});
   const artwork=moduleArtwork[id];
   const scientificNote=id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.');
   if(artwork)return h('section',{className:'rc-illustrated-module'},
