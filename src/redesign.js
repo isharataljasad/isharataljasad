@@ -141,7 +141,7 @@ D['/src/pages/HomePage.js']=function(require,module,exports){
  };
 };
 
-const AV={'convergent':['convergent-introduction','convergent-procedures','convergent-study','convergent-check'],'cross-sectional':['cross-sectional-introduction','cross-sectional-procedures','cross-sectional-study','cross-sectional-check'],'case-study':['case-study-introduction','case-study-procedures','case-study-study','case-study-check'],naturalistic:['naturalistic-inquiry','naturalistic-procedures','naturalistic-study','naturalistic-check'],ethnographic:['ethnography-introduction','ethnography-procedures','ethnography-study','ethnography-check'],survey:['survey-introduction','survey-procedures','survey-study','survey-check'],experimental:['experimental-introduction','experimental-procedures','experimental-study','experimental-check'],longitudinal:['longitudinal-introduction','longitudinal-procedures','longitudinal-study','longitudinal-check'],historical:['historical-introduction','historical-procedures','historical-study','historical-check'],delphi:['delphi-introduction','delphi-procedures','delphi-study','delphi-check'],'systematic-review':['systematic-review-introduction','systematic-review-procedures','systematic-review-study','systematic-review-check'],'quasi-experimental':['quasi-experimental-introduction','quasi-experimental-procedures','quasi-experimental-study','quasi-experimental-check']},isAv=id=>id==='descriptive'||!!AV[id];const PART={'grounded-theory':['grounded-theory-introduction','grounded-theory-procedures','grounded-theory-study'],};
+const AV={'grounded-theory':['grounded-theory-introduction','grounded-theory-procedures','grounded-theory-study','grounded-theory-check'],'convergent':['convergent-introduction','convergent-procedures','convergent-study','convergent-check'],'cross-sectional':['cross-sectional-introduction','cross-sectional-procedures','cross-sectional-study','cross-sectional-check'],'case-study':['case-study-introduction','case-study-procedures','case-study-study','case-study-check'],naturalistic:['naturalistic-inquiry','naturalistic-procedures','naturalistic-study','naturalistic-check'],ethnographic:['ethnography-introduction','ethnography-procedures','ethnography-study','ethnography-check'],survey:['survey-introduction','survey-procedures','survey-study','survey-check'],experimental:['experimental-introduction','experimental-procedures','experimental-study','experimental-check'],longitudinal:['longitudinal-introduction','longitudinal-procedures','longitudinal-study','longitudinal-check'],historical:['historical-introduction','historical-procedures','historical-study','historical-check'],delphi:['delphi-introduction','delphi-procedures','delphi-study','delphi-check'],'systematic-review':['systematic-review-introduction','systematic-review-procedures','systematic-review-study','systematic-review-check'],'quasi-experimental':['quasi-experimental-introduction','quasi-experimental-procedures','quasi-experimental-study','quasi-experimental-check']},isAv=id=>id==='descriptive'||!!AV[id];const PART={};
 D['/src/pages/LibraryPage.js']=function(require,module,exports){
  Object.defineProperty(exports,'__esModule',{value:true});
  const h=require('react').createElement,{StandalonePage}=require('../components/StandalonePage');
@@ -169,7 +169,7 @@ D['/src/pages/LibraryPage.js']=function(require,module,exports){
     grid.append(card);
    }
    const available=isAv(id)||!!PART[id];
-   if(!isAv(id)||['case-study','cross-sectional','convergent'].includes(id)){
+   if(!isAv(id)||['case-study','cross-sectional','convergent','grounded-theory'].includes(id)){
     const badge=document.createElement('span');
     badge.className='rc-method-state';
     badge.textContent=isAv(id)?'مكتمل':'قيد التطوير';
@@ -229,7 +229,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
-   const available=isAv(id),complete=showCompleted&&available&&['case-study','cross-sectional','convergent'].includes(id);
+   const available=isAv(id),complete=showCompleted&&available&&['case-study','cross-sectional','convergent','grounded-theory'].includes(id);
    status.classList.toggle('is-available',available);
    status.classList.toggle('is-done',complete);
    status.textContent=complete?'مكتمل':available?'متاح':'قيد التطوير';
@@ -310,7 +310,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   return h('div',{className:'rc-category-page rc-wrap'},breadcrumbs,category?h(React.Fragment,null,
    h('div',{className:'rc-category-intro rc-tone-'+category.tone},h('small',{lang:'en',dir:'ltr'},category.en),h('h1',null,category.name),h('p',null,category.description),h('span',{className:'rc-chapter-shape shape-'+catalog.indexOf(category),'aria-hidden':true},h('i'),h('i'),h('i'))),
    category.id==='quantitative'&&h('div',{className:'rc-available-inline'},h('span',null,'محتوى متاح من الإصدار الحالي'),h(Link,{to:'/library/descriptive'},'المنهج الوصفي'),h(Link,{to:'/library/quasi-experimental'},'المنهج شبه التجريبي')),
-   h('div',{className:'rc-method-list'},category.items.map((i,index)=>h(React.Fragment,{key:i.id},i.group&&i.group!==category.items[index-1]?.group&&h('h2',{className:'rc-group-title'},i.group),h(Link,{to:'/library/'+i.id,className:'rc-method-row'},h('div',null,h('h2',null,i.name),h('small',{lang:'en',dir:'ltr'},i.en)),h('p',null,i.summary),h('span',{className:'rc-method-status'+(isAv(i.id)?' is-available':'')},(i.id==='case-study'||i.id==='cross-sectional'||i.id==='convergent')?'مكتمل':isAv(i.id)?'متاح':'قيد التطوير'))))),
+   h('div',{className:'rc-method-list'},category.items.map((i,index)=>h(React.Fragment,{key:i.id},i.group&&i.group!==category.items[index-1]?.group&&h('h2',{className:'rc-group-title'},i.group),h(Link,{to:'/library/'+i.id,className:'rc-method-row'},h('div',null,h('h2',null,i.name),h('small',{lang:'en',dir:'ltr'},i.en)),h('p',null,i.summary),h('span',{className:'rc-method-status'+(isAv(i.id)?' is-available':'')},(i.id==='case-study'||i.id==='cross-sectional'||i.id==='convergent'||i.id==='grounded-theory')?'مكتمل':isAv(i.id)?'متاح':'قيد التطوير'))))),
    category.id==='other-methods'&&h('p',{className:'rc-scientific-note'},'هذا مدخل تنظيمي، وليس توجهًا بحثيًا رابعًا موازيًا للكمي والنوعي والمختلط.')
   ):h('section',{className:'rc-planned-module'},
    h('p',{className:'rc-kicker'},AV[id]?'منهجية متاحة':'مدخل ضمن تطوير المكتبة'),

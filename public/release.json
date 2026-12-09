@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "e55bd5d2452c",
+  "build": "34c2242778be",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -87,13 +87,13 @@
       "procedures",
       "study",
       "check"
-    ]
-  },
-  "partial_modules": {
+    ],
     "grounded-theory": [
       "introduction",
       "procedures",
-      "study"
+      "study",
+      "check"
     ]
-  }
+  },
+  "partial_modules": {}
 }
