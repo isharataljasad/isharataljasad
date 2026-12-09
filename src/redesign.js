@@ -204,15 +204,16 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const {StandalonePage}=require('../components/StandalonePage');
  const quantitativeStyles=__BAWSALA_QUANTITATIVE_CSS__,quantitativeMarkup=__BAWSALA_QUANTITATIVE_HTML__;
  const qualitativeStyles=__BAWSALA_QUALITATIVE_CSS__,qualitativeMarkup=__BAWSALA_QUALITATIVE_HTML__;
- function setupCategoryStatus(shadow){
+ function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
-   const available=isAv(id),complete=available&&['case-study','cross-sectional','convergent'].includes(id);
+   const available=isAv(id),complete=showCompleted&&available&&['case-study','cross-sectional','convergent'].includes(id);
    status.classList.toggle('is-available',available);
    status.classList.toggle('is-done',complete);
    status.textContent=complete?'مكتمل':available?'متاح':'قيد التطوير';
   });
  }
+ const setupQuantitativeStatus=shadow=>setupCategoryStatus(shadow,false);
  const moduleArtwork={
   experimental:{theme:'experimental',src:'/assets/img/experimental-hero.webp',width:1600,height:818},
   ethnographic:{theme:'ethnographic',src:'/assets/img/ethnography-hero.webp',width:1600,height:818},
@@ -252,7 +253,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
    }));
  }
  exports.default=function ModuleOrCategory(){const{id:rawId}=useParams();const id=rawId==='mixed'?'mixed-methods':rawId==='pre-experimental'?'quasi-experimental':rawId;const category=catalog.find(c=>c.id===id);const item=catalog.flatMap(c=>c.items).find(i=>i.id===id);if(id==='descriptive'||(!category&&!item))return h(Original);
-  if(category?.id==='quantitative')return h(StandalonePage,{className:'rc-quantitative-page',styles:quantitativeStyles,markup:quantitativeMarkup,setup:setupCategoryStatus});
+  if(category?.id==='quantitative')return h(StandalonePage,{className:'rc-quantitative-page',styles:quantitativeStyles,markup:quantitativeMarkup,setup:setupQuantitativeStatus});
   if(category?.id==='qualitative')return h(StandalonePage,{className:'rc-qualitative-page',styles:qualitativeStyles,markup:qualitativeMarkup,setup:setupCategoryStatus});
   const breadcrumbs=h('nav',{className:'rc-breadcrumbs','aria-label':'مسار التنقل'},h(Link,{to:'/library'},'مكتبة المنهجيات'),h('span',null,'/'),h('span',null,category?category.name:item.name));
   const back=h(Link,{to:'/library',className:'rc-text-link rc-back'},'العودة إلى مكتبة المنهجيات');

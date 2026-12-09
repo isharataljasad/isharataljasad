@@ -247,3 +247,5 @@ section{padding-block:clamp(56px,8vw,112px)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+.rc-method-list{padding-top:clamp(48px,6vw,84px)}
