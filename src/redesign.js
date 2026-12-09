@@ -63,7 +63,7 @@ D['/src/components/Layout.js']=function(require,module,exports){
  const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
  const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
  exports.Layout=function Layout(){
-  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+  return ['/','/library','/library/','/library/quantitative','/library/quantitative/','/library/qualitative','/library/qualitative/','/library/mixed-methods','/library/mixed-methods/','/library/mixed','/library/mixed/','/library/other-methods','/library/other-methods/','/library/survey','/library/survey/','/library/experimental','/library/experimental/','/library/naturalistic','/library/naturalistic/','/library/longitudinal','/library/longitudinal/'].includes(useLocation().pathname)?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
  };
  const ReactFragment=require('react').Fragment;
 };
@@ -209,6 +209,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
  const surveyStyles=__BAWSALA_SURVEY_CSS__,surveyMarkup=__BAWSALA_SURVEY_HTML__;
  const experimentalStyles=__BAWSALA_EXPERIMENTAL_CSS__,experimentalMarkup=__BAWSALA_EXPERIMENTAL_HTML__;
  const naturalisticStyles=__BAWSALA_NATURALISTIC_CSS__,naturalisticMarkup=__BAWSALA_NATURALISTIC_HTML__;
+ const longitudinalStyles=__BAWSALA_LONGITUDINAL_CSS__,longitudinalMarkup=__BAWSALA_LONGITUDINAL_HTML__;
  function setupCategoryStatus(shadow,showCompleted=true){
   shadow.querySelectorAll('.rc-method-row').forEach(row=>{
    const id=row.getAttribute('href').split('/').at(-1),status=row.querySelector('.rc-method-status');
@@ -268,6 +269,7 @@ D['/src/pages/ModulePage.js']=function(require,module,exports){
   if(id==='survey')return h(StandalonePage,{className:'rc-survey-page',styles:surveyStyles,markup:surveyMarkup});
   if(id==='experimental')return h(StandalonePage,{className:'rc-experimental-page',styles:experimentalStyles,markup:experimentalMarkup});
   if(id==='naturalistic')return h(StandalonePage,{className:'rc-naturalistic-page',styles:naturalisticStyles,markup:naturalisticMarkup});
+  if(id==='longitudinal')return h(StandalonePage,{className:'rc-longitudinal-page',styles:longitudinalStyles,markup:longitudinalMarkup});
   const artwork=moduleArtwork[id];
   const scientificNote=id==='naturalistic'&&h('p',{className:'rc-scientific-note'},'البحث الطبيعي توجه بحثي أوسع من التصميمات النوعية المحددة. تخصيص مدخل مستقل له يخدم تنظيم التعلم في المكتبة.');
   if(artwork)return h('section',{className:'rc-illustrated-module'},
