@@ -1,6 +1,6 @@
 {
   "name": "بوصلة الباحث",
-  "build": "79d6c637fd57",
+  "build": "a58c6583d6d3",
   "preserved_tools": [
     "compass",
     "challenge",
@@ -89,5 +89,9 @@
       "check"
     ]
   },
-  "partial_modules": {}
+  "partial_modules": {
+    "grounded-theory": [
+      "introduction"
+    ]
+  }
 }
