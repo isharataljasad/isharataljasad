@@ -58,35 +58,75 @@ D['/src/components/Footer.js']=function(require,module,exports){
  ));};
 };
 
+D['/src/components/OriginalLayout.js']=D['/src/components/Layout.js'];
+D['/src/components/Layout.js']=function(require,module,exports){
+ const h=require('react').createElement,{Outlet,useLocation}=require('react-router-dom');
+ const {Layout:Original}=require('./OriginalLayout'),{ScrollToTop}=require('./ScrollToTop');
+ exports.Layout=function Layout(){
+  return useLocation().pathname==='/'?h(ReactFragment,null,h(ScrollToTop),h(Outlet)):h(Original);
+ };
+ const ReactFragment=require('react').Fragment;
+};
+
 D['/src/pages/HomePage.js']=function(require,module,exports){
  Object.defineProperty(exports,'__esModule',{value:true});
- const React=require('react'),h=React.createElement,{Link,useNavigate}=require('react-router-dom'),{useCompass}=require('../features/compass/CompassContext'),{catalog}=require('../data/researchCatalog');
- const intents=[{id:'describe',name:'أصف الواقع',word:'وصف',x:112,y:90},{id:'lived-experience',name:'أفهم المعنى',word:'معنى',x:445,y:118},{id:'effect',name:'أدرس الأثر',word:'أثر',x:420,y:402},{id:'relationship',name:'أفحص العلاقات',word:'علاقة',x:100,y:380}];
+ const React=require('react'),h=React.createElement,{useNavigate}=require('react-router-dom');
+ const {useCompass}=require('../features/compass/CompassContext');
+ const goals=['describe','lived-experience','effect','relationship'];
+ const homeStyles=__BAWSALA_HOME_V3_CSS__;
+ const homeMarkup=__BAWSALA_HOME_V3_HTML__;
  exports.default=function Home(){
-  const[active,setActive]=React.useState(0),navigate=useNavigate(),compass=useCompass();
-  const begin=id=>{compass.startWithGoal(id);navigate('/compass');};
-  return h(React.Fragment,null,
-   h('section',{className:'rc-hero rc-hero-v2'},
-    h('picture',{className:'rc-hero-media'},h('source',{type:'image/webp',srcSet:'/assets/img/hero-800.webp 800w, /assets/img/hero-1200.webp 1200w, /assets/img/hero-1672.webp 1672w',sizes:'(min-width:1100px) 60vw, 100vw'}),h('img',{src:'/assets/img/hero-1200.webp',alt:'',width:1672,height:941,decoding:'async',fetchpriority:'high'})),
-    h('div',{className:'rc-wrap rc-hero-grid'},
-    h('div',{className:'rc-hero-copy'},h('p',{className:'rc-kicker'},'منصة عربية للمعرفة البحثية'),h('h1',null,'للسؤال',h('br'),'أكثر من ',h('em',null,'اتجاه.')),h('p',{className:'rc-hero-lead'},'استكشف المناهج، واقترب من منطقها، وابنِ قراراتك البحثية على فهم أعمق.'),h('div',{className:'rc-action-row'},h(Link,{to:'/library',className:'rc-button rc-button-lime'},'اكتشف مكتبة المنهجيات'),h(Link,{to:'/compass',className:'rc-button rc-button-outline'},'ابدأ مع البوصلة')),
-     h('div',{className:'rc-hero-intents'},h('p',{className:'rc-art-hint'},'اختر هدفًا لبدء البوصلة من النقطة الأقرب لفكرتك.'),h('div',{className:'rc-intent-picker','aria-label':'ابدأ البوصلة بهدف بحثي'},intents.map((v,i)=>h('button',{key:v.id,type:'button','aria-pressed':i===active,onFocus:()=>setActive(i),onMouseEnter:()=>setActive(i),onClick:()=>begin(v.id)},v.name)))),
-     h('span',{className:'rc-hero-caption'},'للباحثين وطلاب الماجستير والدكتوراه'))
-    ),h('div',{className:'rc-wrap rc-hero-base'},h('span',null,'وجّه فكرتك. اكتشف منهجيتك. ابدأ بحثك.'),h('span',{lang:'en',dir:'ltr'},'RESEARCHER’S COMPASS'))),
-   h('section',{className:'rc-manifesto rc-wrap'},h('p',{className:'rc-kicker'},'من المعرفة إلى القرار'),h('div',{className:'rc-manifesto-grid'},h('h2',null,'افهم ما وراء',h('br'),h('em',null,'اختيار المنهج.')),h('div',null,h('p',null,'ليس اسم المنهج نقطة النهاية. الفهم يبدأ حين تربط سؤالك بطبيعة البيانات والسياق، وتعرف ما تسمح به قراراتك وما تحدّه.'),h(Link,{to:'/about',className:'rc-text-link'},'تعرّف على بوصلة الباحث')))),
-   h('section',{className:'rc-home-library'},h('div',{className:'rc-wrap'},h('div',{className:'rc-section-head'},h('div',null,h('p',{className:'rc-kicker'},'مكتبة المنهجيات'),h('h2',null,'أربعة مداخل.',h('br'),'وآفاق تتسع.')),h(Link,{to:'/library',className:'rc-text-link'},'استكشف المكتبة')),
-    h('div',{className:'rc-chapter-index'},catalog.map((c,i)=>h(Link,{to:'/library/'+c.id,key:c.id,className:'rc-chapter rc-tone-'+c.tone},h('span',{className:'rc-chapter-en',lang:'en',dir:'ltr'},c.en),h('h3',null,c.name),h('p',null,c.lead),h('span',{className:'rc-chapter-shape shape-'+i,'aria-hidden':true},h('i'),h('i'),h('i'))))),h('p',{className:'rc-library-note'},'ثلاثة توجهات بحثية، ومدخل تنظيمي لمنهجيات وأساليب أخرى.'))),
-   h('section',{className:'rc-home-tools rc-wrap'},h('div',{className:'rc-tools-heading'},h('p',{className:'rc-kicker'},'تعلّم يستجيب لاحتياجك'),h('h2',null,'استكشف. تأمّل.',h('br'),h('em',null,'ثم اتخذ قرارك.'))),h('div',{className:'rc-tool-links'},
-    h(Link,{to:'/compass',className:'rc-tool-link'},h('span',null,h('h3',null,'البوصلة'),h('p',null,'ابدأ من هدف دراستك، وافهم الاتجاه المقترح ومبرراته.')),h('span',{className:'rc-tool-symbol','aria-hidden':true},'＋')),
-    h(Link,{to:'/compare',className:'rc-tool-link'},h('span',null,h('h3',null,'قارن بين منهجيتين'),h('p',null,'اقترب من الفروق العملية في الأهداف والبيانات وحدود الاستنتاج.')),h('span',{className:'rc-tool-symbol','aria-hidden':true},'＋')),
-    h(Link,{to:'/challenge',className:'rc-tool-link'},h('span',null,h('h3',null,'تحدي الباحث'),h('p',null,'اختبر حكمك المنهجي في مواقف بحثية مع تغذية راجعة تفسيرية.')),h('span',{className:'rc-tool-symbol','aria-hidden':true},'＋'))
-   )),
-   h('section',{className:'rc-featured'},h('div',{className:'rc-wrap rc-featured-grid'},h('div',{className:'rc-featured-title'},h('p',{className:'rc-kicker'},'تعلّم وطبّق'),h('h2',null,'معرفة تكتمل',h('br'),'بالتجربة.'),h('p',null,'ابدأ بإحدى الوحدتين المتاحتين، واستكشف أمثلة ومواقف وخطوات تطبيقية.')),h('div',{className:'rc-featured-units'},
-      h(Link,{to:'/library/descriptive',className:'rc-featured-unit'},h('small',null,'وحدة متاحة'),h('h3',null,'المنهج الوصفي'),h('p',null,'افهم الظاهرة كما هي'),h('span',null,'ادخل الوحدة')),
-      h(Link,{to:'/library/quasi-experimental',className:'rc-featured-unit'},h('small',null,'وحدة متاحة'),h('h3',null,'المنهج شبه التجريبي'),h('p',null,'قِس الأثر حين يتعذّر التعيين العشوائي'),h('span',null,'ادخل الوحدة'))
-   ))),
-   h('section',{className:'rc-home-kit rc-wrap'},h('div',null,h('p',{className:'rc-kicker'},'حقيبة الباحث'),h('h2',null,'المعرفة المناسبة،',h('br'),h('em',null,'في لحظة الحاجة.'))),h('div',null,h('p',null,'من صياغة الأسئلة إلى المجتمع والعينة؛ موارد مساندة تعود إليها أثناء بناء خطتك البحثية.'),h('div',{className:'rc-kit-pills'},h(Link,{to:'/toolkit?item=questions'},'أسئلة البحث'),h(Link,{to:'/toolkit?item=sample'},'المجتمع والعينة')),h(Link,{to:'/toolkit',className:'rc-text-link'},'استكشف حقيبة الباحث')))
-  );
+  const host=React.useRef(null),navigate=useNavigate(),compass=useCompass();
+  React.useLayoutEffect(()=>{
+   const shadow=host.current.shadowRoot||host.current.attachShadow({mode:'open'});
+   const view=document.createElement('template');
+   view.innerHTML=homeMarkup;
+   const style=document.createElement('style');
+   style.textContent=homeStyles;
+   shadow.replaceChildren(style,view.content);
+   const header=shadow.querySelector('.rc-header'),toggle=shadow.querySelector('.rc-menu-toggle');
+   const nav=shadow.querySelector('#rc-navigation'),main=shadow.querySelector('main');
+   const intents=[...shadow.querySelectorAll('.rc-intent-picker button')];
+   const setMenu=open=>{
+    toggle.setAttribute('aria-expanded',String(open));
+    nav.classList.toggle('is-open',open);
+   };
+   const onScroll=()=>header.classList.toggle('is-scrolled',window.scrollY>20);
+   const onKey=event=>{
+    if(event.key==='Escape'&&nav.classList.contains('is-open')){
+     setMenu(false);toggle.focus();
+    }
+   };
+   const onClick=event=>{
+    if(event.target.closest('.skip-link')){
+     event.preventDefault();main.focus();main.scrollIntoView();return;
+    }
+    if(event.target.closest('.rc-menu-toggle')){
+     setMenu(!nav.classList.contains('is-open'));return;
+    }
+    const goal=intents.indexOf(event.target.closest('button'));
+    if(goal>=0){compass.startWithGoal(goals[goal]);navigate('/compass');return;}
+    const link=event.target.closest('a[href^="#/"]');
+    if(link&&!event.defaultPrevented&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+     event.preventDefault();setMenu(false);navigate(link.getAttribute('href').slice(1));
+    }
+   };
+   const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}});
+   },{threshold:.12}):null;
+   shadow.querySelectorAll('.rv').forEach(el=>observer?observer.observe(el):el.classList.add('in'));
+   shadow.addEventListener('click',onClick);
+   shadow.addEventListener('keydown',onKey);
+   window.addEventListener('scroll',onScroll,{passive:true});
+   onScroll();
+   return ()=>{
+    observer?.disconnect();
+    shadow.removeEventListener('click',onClick);
+    shadow.removeEventListener('keydown',onKey);
+    window.removeEventListener('scroll',onScroll);
+   };
+  },[compass,navigate]);
+  return h('div',{className:'rc-home-v3',ref:host});
  };
 };
 
